@@ -1,0 +1,61 @@
+/* Brand values come from shadesframework.com's own stylesheet: the primary violet, the dark
+   section background, and the heading font (Fraunces, weight 600). */
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:wght@600&display=swap");
+
+:root {
+  --sf-violet: #8a63f8;
+  --sf-violet-light: #b9a1fb;
+  --sf-violet-dark: #6a3fe0;
+  --sf-dark-section: #14161f;
+}
+
+[data-md-color-primary="custom"] {
+  --md-primary-fg-color: var(--sf-violet);
+  --md-primary-fg-color--light: var(--sf-violet-light);
+  --md-primary-fg-color--dark: var(--sf-violet-dark);
+  --md-primary-bg-color: #ffffff;
+  --md-primary-bg-color--light: rgba(255, 255, 255, 0.7);
+}
+
+[data-md-color-accent="custom"] {
+  --md-accent-fg-color: var(--sf-violet);
+  --md-accent-fg-color--transparent: rgba(138, 99, 248, 0.1);
+  --md-accent-bg-color: #ffffff;
+  --md-accent-bg-color--light: rgba(255, 255, 255, 0.7);
+}
+
+/* Links in the darker violet on the light theme and the lighter violet on the dark theme, so
+   body text links keep enough contrast on both. */
+[data-md-color-scheme="default"] {
+  --md-typeset-a-color: var(--sf-violet-dark);
+}
+
+[data-md-color-scheme="slate"] {
+  --md-typeset-a-color: var(--sf-violet-light);
+}
+
+.md-footer,
+.md-footer-meta {
+  --md-footer-bg-color: var(--sf-dark-section);
+  --md-footer-bg-color--dark: var(--sf-dark-section);
+  background-color: var(--sf-dark-section);
+}
+
+/* The footer links sit in the copyright line; underline them so they read as links. */
+.md-copyright a {
+  text-decoration: underline;
+}
+
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3 {
+  font-family: "Fraunces", var(--md-text-font-family), serif;
+  font-weight: 600;
+}
+
+/* Product icons on the home page cards. */
+.md-typeset .grid.cards img.home-card-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+}
