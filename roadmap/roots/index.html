@@ -1,0 +1,1861 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentation for roots and roots-console, the first components of shadesframework.">
+      
+      
+      
+        <link rel="canonical" href="https://docs.shadesframework.com/roadmap/roots/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../console/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/home/logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>roots - shadesframework documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="deep-purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#roots-roadmap" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="shadesframework documentation" class="md-header__button md-logo" aria-label="shadesframework documentation" data-md-component="logo">
+      
+  <img src="../../assets/images/home/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            shadesframework documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              roots
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="deep-purple"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="deep-purple"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="shadesframework documentation" class="md-nav__button md-logo" aria-label="shadesframework documentation" data-md-component="logo">
+      
+  <img src="../../assets/images/home/logo.png" alt="logo">
+
+    </a>
+    shadesframework documentation
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../guide/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guide
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/tenants/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planting a tenant
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/modelling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sources, entities and views
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/queries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Queries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/console/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Console tour
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/dpop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DPoP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/keystore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Keystore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/live-entities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Live and cached entities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/upgrading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upgrading between previews
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Demo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../benchmark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Benchmark
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Releases
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Releases
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../releases/0.9.0-preview.1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.9.0-preview.1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../releases/known-limitations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Known limitations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../licence/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Licence
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Licence
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../licence/roots/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    roots
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../licence/roots-console/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    roots-console
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Roadmap
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    roots
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    roots
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#developer-preview-090-previewn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Developer Preview (0.9.0-preview.N)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Developer Preview (0.9.0-preview.N)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#next-preview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next preview
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#known-limitations-of-the-preview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Known limitations of the preview
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-general-availability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.0 — General Availability
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.0
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../console/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    roots-console
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#developer-preview-090-previewn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Developer Preview (0.9.0-preview.N)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Developer Preview (0.9.0-preview.N)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#next-preview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next preview
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#known-limitations-of-the-preview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Known limitations of the preview
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-general-availability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.0 — General Availability
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.0
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="roots-roadmap">roots roadmap<a class="headerlink" href="#roots-roadmap" title="Permanent link">&para;</a></h1>
+<p><a href="../">← Roadmap overview</a></p>
+<h2 id="developer-preview-090-previewn">Developer Preview (0.9.0-preview.N)<a class="headerlink" href="#developer-preview-090-previewn" title="Permanent link">&para;</a></h2>
+<p>The preview adds no new engine capability. It makes the existing product easy to pull, run and
+learn, and fixes the defects found while preparing it.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Capability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SEC-1</td>
+<td>Each deployment generates its own encryption keystore on first start, in a persistent volume. No key material ships in any image.</td>
+</tr>
+<tr>
+<td>SEC-5</td>
+<td>The agent catalog lists and describes only the organisations the caller belongs to.</td>
+</tr>
+<tr>
+<td>SEC-6</td>
+<td>Organisation listings and slow-query traces are scoped to the caller's organisations; thread dumps, metrics and the SPI listing are for platform administrators.</td>
+</tr>
+<tr>
+<td>OPS-1</td>
+<td>The PostgreSQL JDBC driver is bundled in the image. Other drivers are supplied by the deployment.</td>
+</tr>
+<tr>
+<td>OPS-2</td>
+<td>An exploration compose that runs entirely from public images, with Keycloak and PostgreSQL included.</td>
+</tr>
+<tr>
+<td>OPS-3</td>
+<td>Accurate compose and identity-provider documentation, including how DPoP is enabled.</td>
+</tr>
+<tr>
+<td>OPS-4</td>
+<td>The thread-dump diagnostic endpoint, for platform administrators, is documented in the API reference.</td>
+</tr>
+<tr>
+<td>OPS-5</td>
+<td>Richer slow-query waterfalls: pool wait, source round trips, time in source vs time in roots, push-down provenance, index access path, and per-stage row counts.</td>
+</tr>
+<tr>
+<td>OPS-10</td>
+<td>A demo bundle: the manufacturing scenario, its sources and the console, started from public images.</td>
+</tr>
+<tr>
+<td>OPS-14</td>
+<td>Slow-query traces are kept for complex queries, however long their stage breakdown.</td>
+</tr>
+<tr>
+<td>OPS-17</td>
+<td>The API reference covers every endpoint the server exposes.</td>
+</tr>
+<tr>
+<td>OPS-22</td>
+<td>Scheduled-operation run history shows each run's final state and finish time.</td>
+</tr>
+<tr>
+<td>OPS-24</td>
+<td>The demo bundle includes the relationship links its views join through.</td>
+</tr>
+<tr>
+<td>OPS-25</td>
+<td>The slow-query recording threshold is configurable.</td>
+</tr>
+<tr>
+<td>OPS-28</td>
+<td>The exploration compose listens on localhost only.</td>
+</tr>
+<tr>
+<td>SRC-5</td>
+<td>The built-in home source is malleable: roots creates and alters its tables.</td>
+</tr>
+<tr>
+<td>SRC-7</td>
+<td>A custom table name is honoured when roots creates an entity's table.</td>
+</tr>
+<tr>
+<td>QRY-1</td>
+<td>A new benchmark query that exercises same-source range-join push-down.</td>
+</tr>
+<tr>
+<td>QRY-9</td>
+<td>Join push-down returns correct rows on version-history (temporal) tables.</td>
+</tr>
+<tr>
+<td>QRY-11</td>
+<td>Faster reads: detecting a value's type no longer dominates query CPU.</td>
+</tr>
+<tr>
+<td>QRY-13</td>
+<td>Server memory is released after heavy load.</td>
+</tr>
+<tr>
+<td>QRY-15</td>
+<td>Same-source joins push down from SQL and inline JSON queries, as they do from stored views.</td>
+</tr>
+<tr>
+<td>QRY-20</td>
+<td>SQL queries return only the columns in their SELECT list, in that order.</td>
+</tr>
+<tr>
+<td>QRY-21</td>
+<td>Compound filters (AND, OR, NOT, IN, BETWEEN, IS NOT NULL) work in SQL, views and entity queries, on every residency.</td>
+</tr>
+<tr>
+<td>QRY-22</td>
+<td>A SQL table or column name that does not exist is reported as an error, never answered with empty results; reserved words can be quoted.</td>
+</tr>
+<tr>
+<td>QRY-24</td>
+<td><code>DISTINCT</code> is applied or reported as unsupported, and an aggregate over no rows returns one row.</td>
+</tr>
+<tr>
+<td>DATA-11</td>
+<td>Creating a record on a version-history table never leaves two current versions of one key.</td>
+</tr>
+<tr>
+<td>DATA-12</td>
+<td>An entity that reads live from its source keeps no in-memory copy of the rows written to it.</td>
+</tr>
+<tr>
+<td>DATA-14</td>
+<td>API updates and deletes on source-backed entities are written to the source.</td>
+</tr>
+<tr>
+<td>DATA-16</td>
+<td>Conditional updates (<code>If-Match</code>) work on source-backed records.</td>
+</tr>
+<tr>
+<td>DATA-17</td>
+<td>The API documentation shows how many-to-many links are written.</td>
+</tr>
+<tr>
+<td>DATA-19</td>
+<td>Audit history is scoped to its organisation and application, stores encrypted fields encrypted, masks values as record reads do, and keeps a full row per version.</td>
+</tr>
+<tr>
+<td>DATA-20</td>
+<td><code>PATCH</code> honours <code>If-Match</code>, as <code>PUT</code> does.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="next-preview">Next preview<a class="headerlink" href="#next-preview" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Capability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>QRY-12</td>
+<td>A query stops when its client disconnects or times out.</td>
+</tr>
+<tr>
+<td>OPS-20</td>
+<td>Memory use outside the Java heap stays bounded under heavy load.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="known-limitations-of-the-preview">Known limitations of the preview<a class="headerlink" href="#known-limitations-of-the-preview" title="Permanent link">&para;</a></h3>
+<p>Numbers are stable: a fixed limitation keeps its number, and numbers are never reused.</p>
+<ol>
+<li><strong>Join push-down applies to views, SQL and inline queries only.</strong> A same-source join
+   written as an entity query is evaluated in memory, and relationship membership and
+   multi-way residual matching are not yet pluggable operators. Both land before 1.0 (QRY-2,
+   QRY-3).</li>
+<li><strong>The console's unsecured (auth-disabled) mode</strong> has no end-to-end test yet (CON-4).</li>
+<li><strong>Grove (distributed store), Loam (zero-cost malleable source) and enterprise licensing</strong>
+   are not in the preview.</li>
+<li><strong>Break-glass support access</strong> is planned for 1.1 (SEC-3).</li>
+<li><strong>Minor:</strong></li>
+<li>a metrics scrape can occasionally come back empty; diagnostics are in place (OPS-7);</li>
+<li><code>?expand=true</code> child nesting appears only on full-record reads.</li>
+<li><strong>The MySQL JDBC driver is not bundled</strong>, because of its licence. Supply it through the
+   mounted driver directory.</li>
+<li><strong>A query keeps running after its client disconnects or times out</strong>, holding CPU and
+   memory until it finishes. Fixed in the next preview (QRY-12).</li>
+<li><em>Removed: fixed in the preview.</em></li>
+<li><strong>Per-record audit history and as-of reads by record id work only for materialized
+   entities.</strong> For a live or cached entity they return 404; use the entity's own as-of query
+   instead. Fixed before 1.0 (DATA-13).</li>
+<li><strong>A cached entity with a numeric, decimal or date key can return old values after an API
+    update</strong> until the cache TTL passes. Text keys are unaffected. Fixed before 1.0 (DATA-15).</li>
+<li><strong>The server uses several GB of memory beyond its Java heap under heavy load.</strong> In the
+    benchmark at 50 concurrent users, a 12 GB heap needed a container of about 17 GB. Size
+    the container accordingly. Fixed in the next preview (OPS-20).</li>
+<li><strong>A simple SQL <code>SELECT</code> (no join, grouping, ordering or limit) returns every field</strong>, not
+    just the listed columns. Queries with a join, aggregate, <code>ORDER BY</code> or <code>LIMIT</code> project as
+    written. Fixed before 1.0 (QRY-16).</li>
+<li><strong>A materialized entity defined after the server starts is not loaded from its source</strong>
+    until the server restarts. Restart once after defining it; the demo bundle does this.
+    Fixed before 1.0 (SRC-8).</li>
+<li><strong>Views cannot be materialized through the API yet.</strong> Every view is computed when it is
+    read. Fixed before 1.0 (QRY-17).</li>
+<li><strong>Listing a live or cached entity, and a query, read the whole source result and then
+    return one page.</strong> On a large table each page costs a full read; use a filtered query.
+    Fixed before 1.0 (QRY-19).</li>
+<li><strong>The audit file grows without bound.</strong> Rotate or archive it outside roots. Fixed before
+    1.0 (OPS-29).</li>
+</ol>
+<h2 id="10-general-availability">1.0 — General Availability<a class="headerlink" href="#10-general-availability" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Capability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>QRY-2</td>
+<td>Same-source join push-down for entity queries, matching the view and SQL paths.</td>
+</tr>
+<tr>
+<td>QRY-3</td>
+<td>All join matching runs through pluggable, registry-selected operators, including relationship membership and multi-way residual predicates.</td>
+</tr>
+<tr>
+<td>QRY-4</td>
+<td>Benchmark parity or better with the preview, with push-down provenance checked.</td>
+</tr>
+<tr>
+<td>QRY-16</td>
+<td>A simple SQL <code>SELECT</code> returns only the listed columns.</td>
+</tr>
+<tr>
+<td>QRY-17</td>
+<td>Materialized views, with scheduled or change-driven refresh, can be declared through the API.</td>
+</tr>
+<tr>
+<td>QRY-18</td>
+<td>Indexes roots created automatically are dropped once queries stop using them.</td>
+</tr>
+<tr>
+<td>QRY-19</td>
+<td>Paged reads fetch only the requested page from sources that support it, in a stable default order.</td>
+</tr>
+<tr>
+<td>QRY-23</td>
+<td>Query provenance lists only the columns a query returns.</td>
+</tr>
+<tr>
+<td>OPS-6</td>
+<td>Nested/expanded reads appear in the slow-query profiler.</td>
+</tr>
+<tr>
+<td>OPS-7</td>
+<td>The empty metrics scrape is resolved, or documented as a limitation.</td>
+</tr>
+<tr>
+<td>OPS-29</td>
+<td>The audit file is rotated with configurable retention.</td>
+</tr>
+<tr>
+<td>OPS-30</td>
+<td>A scheduled-operation run cut short by a server crash is marked interrupted.</td>
+</tr>
+<tr>
+<td>SRC-9</td>
+<td>A change-stream message that cannot be applied is counted and kept for inspection.</td>
+</tr>
+<tr>
+<td>SRC-6</td>
+<td>A missing table on a source roots may not change is reported when the entity is defined, not on its first write.</td>
+</tr>
+<tr>
+<td>SRC-8</td>
+<td>Entities defined on a running server are loaded from their sources without a restart.</td>
+</tr>
+<tr>
+<td>DATA-1</td>
+<td>Stricter validation of materialization filters that reference other entities.</td>
+</tr>
+<tr>
+<td>DATA-2</td>
+<td>Leaner writes that only link existing records.</td>
+</tr>
+<tr>
+<td>DATA-13</td>
+<td>Per-record audit history and as-of reads for live and cached entities.</td>
+</tr>
+<tr>
+<td>DATA-15</td>
+<td>Cached entities with numeric, decimal or date keys see API updates immediately.</td>
+</tr>
+<tr>
+<td>DATA-21</td>
+<td>A write the source rejects for a constraint is reported as a client error naming the field.</td>
+</tr>
+<tr>
+<td>SEC-2</td>
+<td>One consistent wire format for field masks.</td>
+</tr>
+<tr>
+<td>SEC-7</td>
+<td>The agent catalog applies the same role rules as data access.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="11">1.1<a class="headerlink" href="#11" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Capability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SEC-3</td>
+<td>Break-glass support access: time-boxed, tenant-consented, recorded in the tenant's own audit log, and still bounded by decrypt grants.</td>
+</tr>
+<tr>
+<td>SRC-1</td>
+<td>Same-source join push-down for MongoDB.</td>
+</tr>
+<tr>
+<td>SRC-2</td>
+<td>A scheduled re-ingest that keeps failing is surfaced as a metric, a health signal and a notification.</td>
+</tr>
+<tr>
+<td>SRC-3</td>
+<td>Adapter capabilities can be read over the API.</td>
+</tr>
+<tr>
+<td>QRY-5</td>
+<td>A canonical query formatter endpoint (SQL and JSON).</td>
+</tr>
+<tr>
+<td>OPS-8</td>
+<td>A more robust retention check in the benchmark harness.</td>
+</tr>
+<tr>
+<td>OPS-12</td>
+<td>Metrics and slow-query endpoints stay responsive when the server is saturated.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="20">2.0<a class="headerlink" href="#20" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Capability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>QRY-6</td>
+<td>One unified join engine.</td>
+</tr>
+<tr>
+<td>QRY-7</td>
+<td>Aggregate-before-join query reordering.</td>
+</tr>
+<tr>
+<td>QRY-8</td>
+<td>Child nesting on field-projected queries.</td>
+</tr>
+<tr>
+<td>SRC-4</td>
+<td>Online schema change for sources without transactional DDL.</td>
+</tr>
+<tr>
+<td>DATA-3</td>
+<td>Asynchronous write-behind to sources, with durable recovery.</td>
+</tr>
+<tr>
+<td>DATA-4</td>
+<td>A bulk record write API (under evaluation).</td>
+</tr>
+<tr>
+<td>DATA-18</td>
+<td>A direct endpoint for creating and removing many-to-many links (under evaluation).</td>
+</tr>
+<tr>
+<td>SEC-4</td>
+<td>A tenant email-domain registry for login routing.</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Roadmap">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Roadmap
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../console/" class="md-footer__link md-footer__link--next" aria-label="Next: roots-console">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                roots-console
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; shadesframework. Licensed under the Business Source License 1.1.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "content.code.copy", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
