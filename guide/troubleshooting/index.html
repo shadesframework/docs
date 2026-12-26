@@ -745,6 +745,28 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#change-the-console-port" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Change the console port
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stop-and-reset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stop and reset
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1340,6 +1362,28 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#change-the-console-port" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Change the console port
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stop-and-reset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stop and reset
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1451,11 +1495,97 @@ process exits. Copy them out with:</p>
 <td>The token's <code>tenant</code> claim names a different tenant from the one the user belongs to.</td>
 </tr>
 <tr>
+<td>Keycloak refuses sign-in with "Invalid parameter: redirect_uri"</td>
+<td>The console is not on port 8090. See <a href="#change-the-console-port">change the console port</a>.</td>
+</tr>
+<tr>
 <td>Every request is allowed without a token</td>
 <td>The server started without <code>ROOTS_OIDC_DISCOVERY_URL</code>, which turns authentication off. See <a href="../security/">security notes</a>.</td>
 </tr>
 </tbody>
 </table>
+<h2 id="change-the-console-port">Change the console port<a class="headerlink" href="#change-the-console-port" title="Permanent link">&para;</a></h2>
+<p>Sign-in accepts only <code>http://localhost:8090</code> (known limitation
+<a href="../../releases/known-limitations/">41</a>). To run the console on another port, add that port to
+the stack's two Keycloak realm files first:</p>
+<table>
+<thead>
+<tr>
+<th>Stack</th>
+<th>Realm file</th>
+<th>Client</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../quickstart/">Exploration stack</a></td>
+<td><code>roots-platform-realm.json</code></td>
+<td><code>roots-console</code></td>
+</tr>
+<tr>
+<td><a href="../quickstart/">Exploration stack</a></td>
+<td><code>acme-realm.json</code></td>
+<td><code>acme-app</code></td>
+</tr>
+<tr>
+<td><a href="../../demo/">Manufacturing demo</a></td>
+<td><code>keycloak/acme-platform-realm.json</code></td>
+<td><code>roots-console</code></td>
+</tr>
+<tr>
+<td><a href="../../demo/">Manufacturing demo</a></td>
+<td><code>keycloak/acme-mfg-realm.json</code></td>
+<td><code>acme-mfg-app</code></td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>In each client, add <code>http://localhost:&lt;console port&gt;/*</code> to <code>redirectUris</code> and
+   <code>http://localhost:&lt;console port&gt;</code> to <code>webOrigins</code>, next to the 8090 entries.</li>
+<li>Set <code>CONSOLE_PORT</code> to that port: in <code>.env</code> for the exploration stack, in the environment
+   of the start command for the demo.</li>
+<li>Start the stack. If it is already running, run
+   <code>docker compose up -d --force-recreate keycloak</code> from the stack's folder.</li>
+</ol>
+<p>Keycloak reads the realm files only when it creates its database. <code>docker compose restart
+keycloak</code> does not re-read them, and recreating Keycloak resets it to the realm files, so any
+change you made in its admin console is lost. Anyone signed in must sign in again, and the new
+port applies once Keycloak is healthy.</p>
+<h2 id="stop-and-reset">Stop and reset<a class="headerlink" href="#stop-and-reset" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Exploration stack</th>
+<th>Manufacturing demo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>docker compose stop</code>, then <code>start</code></td>
+<td>Pauses and resumes the stack.</td>
+<td>The same.</td>
+</tr>
+<tr>
+<td><code>docker compose down</code></td>
+<td>Removes the containers and keeps everything.</td>
+<td>The same.</td>
+</tr>
+<tr>
+<td><code>docker compose down -v</code></td>
+<td>Deletes the three volumes: the records, the definitions and the key.</td>
+<td>Deletes the databases and the key. It leaves the definitions and the audit log, which the demo keeps in its <code>config</code> folder: also delete <code>config/orgs</code> and <code>config/audit.log</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>The next start creates whatever was deleted. A later release moves the demo's definitions and
+audit log to volumes.</p>
+<div class="admonition danger">
+<p class="admonition-title"><code>down -v</code> deletes the key</p>
+<p>The key encrypts field values, and values encrypted under it cannot be read once it is
+gone. Never run <code>docker compose down -v</code> on a stack whose data you want to keep. See
+<a href="../keystore/">Keystore</a>.</p>
+</div>
 
 
 

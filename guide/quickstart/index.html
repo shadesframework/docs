@@ -462,10 +462,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#change-the-console-port" class="md-nav__link">
+  <a href="#download" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Change the console port
+        Download
       
     </span>
   </a>
@@ -1371,10 +1371,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#change-the-console-port" class="md-nav__link">
+  <a href="#download" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Change the console port
+        Download
       
     </span>
   </a>
@@ -1482,6 +1482,8 @@
 
 
 <h1 id="quickstart">Quickstart<a class="headerlink" href="#quickstart" title="Permanent link">&para;</a></h1>
+<p>An empty stack for modelling your own data. To see roots working on ready-made data first, run
+the <a href="../../demo/">demo</a>.</p>
 <p>The exploration stack runs roots, the console, Keycloak and PostgreSQL on one machine with
 Docker Compose. It is for trying roots out locally. Read the <a href="../security/">security notes</a>
 before you change anything about how it is exposed.</p>
@@ -1491,20 +1493,31 @@ before you change anything about how it is exposed.</p>
 <li>Ports 8090 (console), 8080 (roots server) and 9090 (Keycloak) free on this machine. Set
   <code>ROOTS_PORT</code> in the stack's <code>.env</code> file if you need to move the roots server. Leave Keycloak
   on 9090: the stack fixes its address there, so <code>KC_PORT</code> is not a supported change. Sign-in
-  accepts only the console on 8090. To move it with <code>CONSOLE_PORT</code>, first add the new port to
-  both realm files, as described below
-  (known limitation <a href="../../releases/known-limitations/">41</a>).</li>
+  accepts only the console on 8090. To move it, see
+  <a href="../troubleshooting/#change-the-console-port">change the console port</a> (known limitation
+  <a href="../../releases/known-limitations/">41</a>).</li>
 <li>No Java, Maven or source code. With the Developer Preview, the stack runs from public images,
   <code>ghcr.io/shadesframework/roots-server</code> and <code>ghcr.io/shadesframework/roots-console</code>.</li>
 </ul>
 <h2 id="start-the-stack">Start the stack<a class="headerlink" href="#start-the-stack" title="Permanent link">&para;</a></h2>
-<p>The exploration compose file and its two Keycloak realm files come with the Developer Preview.
-Put them in one directory, then run:</p>
+<h3 id="download">Download<a class="headerlink" href="#download" title="Permanent link">&para;</a></h3>
+<p><a href="../roots-exploration-0.9.0-preview.1.zip">roots-exploration-0.9.0-preview.1.zip</a> (7,817 bytes)</p>
+<p>SHA-256: <code>070abf6d38bfbbd62b0a932a2cbea7c3d2de079dcbdcc96ae19113286f104da3</code></p>
+<p>Check the download against that value before you unzip it. Compare the hashes without regard to
+case, because <code>Get-FileHash</code> prints capitals.</p>
+<div class="highlight"><pre><span></span><code><span class="nb">Get-FileHash</span> <span class="p">.\</span><span class="n">roots-exploration</span><span class="p">-</span><span class="n">0</span><span class="p">.</span><span class="n">9</span><span class="p">.</span><span class="n">0-preview</span><span class="p">.</span><span class="n">1</span><span class="p">.</span><span class="n">zip</span> <span class="n">-Algorithm</span> <span class="n">SHA256</span>   <span class="c"># Windows</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>sha256sum<span class="w"> </span>roots-exploration-0.9.0-preview.1.zip<span class="w">   </span><span class="c1"># Linux and other systems with sha256sum</span>
+</code></pre></div>
+<p>The zip holds one folder, <code>roots-exploration-0.9.0-preview.1</code>, with the compose file, the two
+Keycloak realm files, <code>.env.example</code>, and the two files the compose file mounts
+(<code>source-profiles.json</code> and <code>postgres-init/001-create-roots-home-db.sql</code>). Unzip it and run,
+from that folder:</p>
 <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d
 docker<span class="w"> </span>compose<span class="w"> </span>ps
 </code></pre></div>
 <p>Wait until <code>roots-server</code> reports <code>healthy</code>. Its health check calls <code>/health/ready</code>, and it
-starts only after Keycloak and PostgreSQL are healthy.</p>
+starts only after Keycloak and PostgreSQL are healthy. The first start pulls the images.</p>
 <table>
 <thead>
 <tr>
@@ -1538,34 +1551,6 @@ starts only after Keycloak and PostgreSQL are healthy.</p>
 </table>
 <p>Every port the stack publishes is bound to <code>127.0.0.1</code>, so nothing is reachable from other
 machines.</p>
-<h3 id="change-the-console-port">Change the console port<a class="headerlink" href="#change-the-console-port" title="Permanent link">&para;</a></h3>
-<p>Sign-in accepts only <code>http://localhost:8090</code> (known limitation
-<a href="../../releases/known-limitations/">41</a>). To run the console on another port, add that port to
-the two Keycloak realm files next to the compose file:</p>
-<table>
-<thead>
-<tr>
-<th>File</th>
-<th>Client</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>roots-platform-realm.json</code></td>
-<td><code>roots-console</code></td>
-</tr>
-<tr>
-<td><code>acme-realm.json</code></td>
-<td><code>acme-app</code></td>
-</tr>
-</tbody>
-</table>
-<p>In each client, add <code>http://localhost:&lt;console port&gt;/*</code> to <code>redirectUris</code> and
-<code>http://localhost:&lt;console port&gt;</code> to <code>webOrigins</code>, next to the 8090 entries. Then set
-<code>CONSOLE_PORT</code> in <code>.env</code> and start the stack. If it is already running, run
-<code>docker compose up -d --force-recreate keycloak</code>. Anyone signed in must sign in again.
-<code>docker compose restart keycloak</code> does not
-re-read the files, and recreating Keycloak resets it to the realm files.</p>
 <h2 id="your-data">Your data<a class="headerlink" href="#your-data" title="Permanent link">&para;</a></h2>
 <p>The stack keeps everything on three named volumes:</p>
 <table>
@@ -1594,12 +1579,10 @@ re-read the files, and recreating Keycloak resets it to the realm files.</p>
 </tr>
 </tbody>
 </table>
-<p>One rule:</p>
-<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>down<span class="w">      </span><span class="c1"># stops the stack and keeps everything</span>
-docker<span class="w"> </span>compose<span class="w"> </span>down<span class="w"> </span>-v<span class="w">   </span><span class="c1"># deletes everything, the key included</span>
-</code></pre></div>
-<p>After <code>down</code>, the next <code>up</code>, or recreating <code>roots-server</code>, brings back the same tenants,
-definitions and records, and encrypted values still decrypt. To start over, run <code>down -v</code>.</p>
+<p>One rule: <code>docker compose down</code> keeps all three, and <code>docker compose down -v</code> deletes them,
+the key included. After <code>down</code>, the next <code>up</code>, or recreating <code>roots-server</code>, brings back the
+same tenants, definitions and records, and encrypted values still decrypt. See
+<a href="../troubleshooting/#stop-and-reset">stop and reset</a>.</p>
 <div class="admonition danger">
 <p class="admonition-title">Never run <code>docker compose down -v</code> on a stack whose data you want to keep</p>
 <p><code>down -v</code> deletes the <code>roots-keystore</code> volume, which holds the only copy of the key. Data
@@ -1663,6 +1646,11 @@ straight to the platform identity provider.</p>
 <td>acme tenant</td>
 <td>application user (<code>app-user</code>)</td>
 </tr>
+<tr>
+<td><code>forge-user</code> (<code>forge@roots.local</code>)</td>
+<td>platform</td>
+<td>application user (<code>app-user</code>), in organisation <code>acme</code></td>
+</tr>
 </tbody>
 </table>
 <p>Their passwords are in the realm files. They are known to everyone who has the files, so they
@@ -1676,8 +1664,8 @@ someone else.</p>
    PostgreSQL source under <strong>Source Config</strong>. See
    <a href="../modelling/">sources, entities and views</a>.</li>
 </ol>
-<p><code>docker compose stop</code> pauses the stack and <code>docker compose start</code> resumes it.
-<code>docker compose down</code> removes the containers and keeps your data; see <a href="#your-data">your data</a>.</p>
+<p><code>docker compose stop</code> pauses the stack and <code>docker compose start</code> resumes it. To remove the
+containers, or to start over, see <a href="../troubleshooting/#stop-and-reset">stop and reset</a>.</p>
 <h2 id="bring-your-own-identity-provider">Bring your own identity provider<a class="headerlink" href="#bring-your-own-identity-provider" title="Permanent link">&para;</a></h2>
 <p>roots trusts any OpenID Connect provider that publishes a discovery document. Three settings
 on the server choose the platform identity provider:</p>

@@ -1541,9 +1541,10 @@ over. See <a href="../../guide/upgrading/">upgrading between previews</a>.</p>
 <li>The API reference covers every endpoint the server exposes (OPS-17), including the
   thread-dump diagnostic endpoint (OPS-4).</li>
 <li>Tenants, definitions, records and the encryption key survive a restart, a recreate and an
-  upgrade of the compose stacks: <code>docker compose down</code> keeps everything, and <code>down -v</code>
-  deletes everything, the key included (OPS-31). See
-  <a href="../../guide/quickstart/#your-data">your data</a>.</li>
+  upgrade of the compose stacks: <code>docker compose down</code> keeps everything. For the exploration
+  stack, <code>down -v</code> deletes everything, the key included; the demo keeps its definitions and
+  audit log in its <code>config</code> folder (OPS-31). See <a href="../../guide/quickstart/#your-data">your data</a>
+  and <a href="../../guide/troubleshooting/#stop-and-reset">stop and reset</a>.</li>
 </ul>
 <h2 id="roots-console">roots-console<a class="headerlink" href="#roots-console" title="Permanent link">&para;</a></h2>
 <ul>
@@ -1560,11 +1561,7 @@ over. See <a href="../../guide/upgrading/">upgrading between previews</a>.</p>
   security settings and diagnostics. Planting a tenant lands on the tenant list (CON-24).</li>
 </ul>
 <h2 id="coming-in-the-next-preview">Coming in the next preview<a class="headerlink" href="#coming-in-the-next-preview" title="Permanent link">&para;</a></h2>
-<ul>
-<li>A query stops when its client disconnects or times out (QRY-12).</li>
-<li>Memory use outside the Java heap stays bounded under heavy load (OPS-20).</li>
-<li>The record editor shows and edits timestamps as dates (CON-15).</li>
-</ul>
+<p>See the roadmap's <a href="../../roadmap/roots/#next-preview">next preview</a>.</p>
 
 
 

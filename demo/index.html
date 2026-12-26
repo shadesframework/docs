@@ -793,22 +793,16 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Run it">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#change-the-console-port" class="md-nav__link">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#try-it-a-cross-source-view" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Change the console port
+        Try it: a cross-source view
       
     </span>
   </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -817,17 +811,6 @@
     <span class="md-ellipsis">
       
         Try it: an encrypted field
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#stop-and-reset" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Stop and reset
       
     </span>
   </a>
@@ -1364,22 +1347,16 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Run it">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#change-the-console-port" class="md-nav__link">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#try-it-a-cross-source-view" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Change the console port
+        Try it: a cross-source view
       
     </span>
   </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -1388,17 +1365,6 @@
     <span class="md-ellipsis">
       
         Try it: an encrypted field
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#stop-and-reset" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Stop and reset
       
     </span>
   </a>
@@ -1434,6 +1400,8 @@
 
 
 <h1 id="manufacturing-demo">Manufacturing demo<a class="headerlink" href="#manufacturing-demo" title="Permanent link">&para;</a></h1>
+<p>A ready-made manufacturing scenario. To start empty with your own data, use the
+<a href="../guide/quickstart/">Quickstart</a>.</p>
 <p>The demo runs roots over five source systems of a fictional manufacturer, Acme Manufacturing,
 with the console and sign-in. It shows cross-source entities, views and queries on a fixed data
 set, so every copy of the demo holds the same records.</p>
@@ -1518,38 +1486,20 @@ sign-in users and their passwords. They are public demo values; never reuse them
 <code>docker compose run --rm link-loader</code>.</p>
 <p>Only the console (8090), the API (8080) and sign-in (9091) publish a port, and only on
 127.0.0.1, so the demo is not reachable from other machines. <code>ROOTS_PORT</code> and <code>KC_MFG_PORT</code>
-can change freely. The console port needs the realm edit below
-(known limitation <a href="../releases/known-limitations/">41</a>).</p>
-<h3 id="change-the-console-port">Change the console port<a class="headerlink" href="#change-the-console-port" title="Permanent link">&para;</a></h3>
-<p>Sign-in accepts only <code>http://localhost:8090</code>. To run the console on another port, add that port
-to both realm files in the <code>keycloak</code> folder:</p>
-<table>
-<thead>
-<tr>
-<th>File</th>
-<th>Client</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>keycloak/acme-platform-realm.json</code></td>
-<td><code>roots-console</code></td>
-</tr>
-<tr>
-<td><code>keycloak/acme-mfg-realm.json</code></td>
-<td><code>acme-mfg-app</code></td>
-</tr>
-</tbody>
-</table>
-<p>In each client, add <code>http://localhost:&lt;console port&gt;/*</code> to <code>redirectUris</code> and
-<code>http://localhost:&lt;console port&gt;</code> to <code>webOrigins</code>, next to the 8090 entries. Then start with
-<code>CONSOLE_PORT</code> set to that port.</p>
-<p>Keycloak reads the realm files only when it creates its database. If the demo is already
-running, run <code>docker compose up -d --force-recreate keycloak</code> from the demo folder. Anyone
-signed in must sign in again. The new port applies once Keycloak is healthy.
-<code>docker compose restart keycloak</code> does not re-read the files.
-Recreating Keycloak resets it to the realm files, so any change you made in its admin console
-is lost.</p>
+can change freely. The console port needs a realm edit first: see
+<a href="../guide/troubleshooting/#change-the-console-port">change the console port</a> (known
+limitation <a href="../releases/known-limitations/">41</a>).</p>
+<p>To stop the demo or start over, see <a href="../guide/troubleshooting/#stop-and-reset">stop and reset</a>.</p>
+<h2 id="try-it-a-cross-source-view">Try it: a cross-source view<a class="headerlink" href="#try-it-a-cross-source-view" title="Permanent link">&para;</a></h2>
+<p>Sign in as <code>scenario-admin</code> (the users and their passwords are in the demo's README), then open
+<strong>Data Browser</strong> and pick the view <code>MachineOEE</code>. It joins the <code>machine</code> entity (MySQL) to its
+telemetry (<code>MachineTelemetry</code>, Kafka) and to its linked work orders (<code>work_order</code>, PostgreSQL)
+through the <code>workOrders</code> link, so one view reads three systems. There is one row per machine and
+work order. The telemetry figures repeat on each work-order row of a machine, so do not add
+them up across rows.</p>
+<p>The Data Browser shows a view read-only. To filter or sort it, open <strong>Query Console</strong> and query
+<code>MachineOEE</code>. <code>MaintenanceCoverage</code> is a second view to open: it joins maintenance orders to
+the contract that covers their date, and the join runs in MySQL.</p>
 <h2 id="try-it-an-encrypted-field">Try it: an encrypted field<a class="headerlink" href="#try-it-an-encrypted-field" title="Permanent link">&para;</a></h2>
 <p>This walkthrough adds an encrypted field to a new entity, reads it as two users, and looks at
 what roots stores. It runs in tenant <code>acme</code>, application <code>mfg</code>. The users and their passwords
@@ -1604,7 +1554,8 @@ empty the screen answers "Encryption key (track name) is required."</p>
 <li>Open <strong>Data Browser</strong>, pick <code>patient</code> and choose <strong>+ New Record</strong>. Enter <code>p1</code>, <code>Test</code> and
    <code>123-45-6789</code>.</li>
 <li>As <code>scenario-admin</code>, the record shows <code>ssn</code> as <code>123-45-6789</code> and <code>ssnLast4</code> as <code>6789</code>. A
-   tenant administrator reads an <code>ON_GRANT</code> field without a grant.</li>
+   tenant administrator reads an <code>ON_GRANT</code> field without a grant (in 1.0 an administrator also
+   needs a decrypt grant).</li>
 <li>Sign out, then sign in as <code>auditor</code>. The record shows <code>ssn</code> as <code>***-**-****</code> and <code>ssnLast4</code>
    as <code>6789</code>. To show <code>auditor</code> the value, give it a decrypt grant; see
    <a href="../guide/security/#decrypt-grants">decrypt grants</a>.</li>
@@ -1633,15 +1584,8 @@ ciphertext. There is no <code>READ</code> entry for the decrypted read in step 7
 <p>While the entity has the <code>ssnLast4</code> derive rule, it cannot be saved exactly as read (known
 limitation <a href="../releases/known-limitations/">39</a>); see
 <a href="../guide/modelling/#changing-an-entity">changing an entity</a>. <code>down -v</code> deletes the key (see
-<a href="#stop-and-reset">Stop and reset</a>), and the stored <code>ssn</code> cannot be decrypted after that.</p>
-<h2 id="stop-and-reset">Stop and reset<a class="headerlink" href="#stop-and-reset" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>down<span class="w">        </span><span class="c1"># stop, keep everything</span>
-docker<span class="w"> </span>compose<span class="w"> </span>down<span class="w"> </span>-v<span class="w">     </span><span class="c1"># stop and delete the databases and the key</span>
-</code></pre></div>
-<p><code>down -v</code> deletes the key that encrypts field values, and values encrypted under it cannot be
-read afterwards. The demo keeps its definitions and audit log in the <code>config</code> folder on this
-machine, which <code>down -v</code> leaves, so after <code>down -v</code> also delete <code>config/orgs</code> and
-<code>config/audit.log</code>. The next start creates them again. A later release moves them to volumes.</p>
+<a href="../guide/troubleshooting/#stop-and-reset">Stop and reset</a>), and the stored <code>ssn</code> cannot be
+decrypted after that.</p>
 <h2 id="demo-and-benchmark">Demo and benchmark<a class="headerlink" href="#demo-and-benchmark" title="Permanent link">&para;</a></h2>
 <p>The demo is small and has no load harness. The
 <a href="../benchmark/">manufacturing benchmark</a> runs the same scenario at a larger scale under

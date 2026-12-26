@@ -1876,8 +1876,9 @@ caller has APP_USER".</p>
 <p><img alt="Scheduled Ops" src="../../assets/images/console/12-scheduled-ops.png" /></p>
 <h3 id="crypto-profiles">Crypto Profiles<a class="headerlink" href="#crypto-profiles" title="Permanent link">&para;</a></h3>
 <p>Lists the crypto profiles that encrypted fields use, with each key track and its current key,
-and rotates a track's key. In the preview there is one profile, <code>default</code> (known limitation
-36). See <a href="../keystore/">keystore</a>.</p>
+and rotates a track's key. In the preview there is one profile, <code>default</code>. Key material is
+never shown or returned by the API. Creating profiles comes in the next preview (known
+limitation <a href="../../releases/known-limitations/">36</a>, SEC-21). See <a href="../keystore/">keystore</a>.</p>
 <p><strong>Shown to</strong> <code>admin</code>.</p>
 <p><strong>Example.</strong> <code>scenario-admin</code> sees <code>default</code> with track <code>default</code> and current key <code>k1</code>.
 <strong>Rotate</strong> on the track shows "Rotated to k2." and makes <code>k2</code> the current key; values written
@@ -1946,6 +1947,7 @@ tenant <code>acme</code> (Acme Manufacturing).</p>
 <p><strong>Example.</strong> <code>root</code> plants <code>globex</code> (Globex), and then deletes it from Orgs &amp; Apps while it is
 still empty. <code>scenario-admin</code> is refused: <code>403</code> "This operation requires platform-admin
 privilege".</p>
+<p><img alt="Plant Tenant" src="../../assets/images/console/02-plant-tenant.png" /></p>
 <h3 id="api-explorer">API Explorer<a class="headerlink" href="#api-explorer" title="Permanent link">&para;</a></h3>
 <p>Links to the server's API description (Swagger UI, <code>openapi.json</code> and <code>openapi.yaml</code>), shows
 whether the server is live, and lists the agent catalog: the entities the user can read, with
