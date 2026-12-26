@@ -752,6 +752,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#download" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Download
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#what-you-need" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1312,6 +1323,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#download" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Download
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#what-you-need" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1415,11 +1437,15 @@
 <p>The demo runs roots over five source systems of a fictional manufacturer, Acme Manufacturing,
 with the console and sign-in. It shows cross-source entities, views and queries on a fixed data
 set, so every copy of the demo holds the same records.</p>
-<div class="admonition note">
-<p class="admonition-title">Coming with the Developer Preview</p>
-<p>The demo download, <code>manufacturing-demo-0.9.0-preview.1.zip</code>, comes with the Developer
-Preview.</p>
-</div>
+<h2 id="download">Download<a class="headerlink" href="#download" title="Permanent link">&para;</a></h2>
+<p><a href="manufacturing-demo-0.9.0-preview.1.zip">manufacturing-demo-0.9.0-preview.1.zip</a> (38,283 bytes)</p>
+<p>SHA-256: <code>bda1ca36b895672b946ab1646f976358c2aa12c9a7b48e4d8fba138242f9531f</code></p>
+<p>Check the download against that value before you unzip it. Compare the hashes without regard to
+case, because <code>Get-FileHash</code> prints capitals.</p>
+<div class="highlight"><pre><span></span><code><span class="nb">Get-FileHash</span> <span class="p">.\</span><span class="n">manufacturing-demo</span><span class="p">-</span><span class="n">0</span><span class="p">.</span><span class="n">9</span><span class="p">.</span><span class="n">0-preview</span><span class="p">.</span><span class="n">1</span><span class="p">.</span><span class="n">zip</span> <span class="n">-Algorithm</span> <span class="n">SHA256</span>   <span class="c"># Windows</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>sha256sum<span class="w"> </span>manufacturing-demo-0.9.0-preview.1.zip<span class="w">   </span><span class="c1"># Linux and other systems with sha256sum</span>
+</code></pre></div>
 <h2 id="what-you-need">What you need<a class="headerlink" href="#what-you-need" title="Permanent link">&para;</a></h2>
 <p>Docker with Compose v2. No Java, Maven or source code: the demo uses the public
 <code>ghcr.io/shadesframework/roots-server</code> and <code>ghcr.io/shadesframework/roots-console</code> images and

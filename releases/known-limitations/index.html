@@ -1391,6 +1391,7 @@
 <li><strong>Changing an entity's source or <code>source-config</code> takes effect after a restart.</strong> Until
     then, reads, writes and a polled ingest keep using what the entity had at startup or at
     its last profile change. Restart the server after such a change. Fixed before 1.0.</li>
+<li><em>Removed: fixed in the preview.</em></li>
 <li>Only the <code>default</code> crypto profile exists. Encrypted fields use <code>default</code>; the Crypto
     Profiles screen shows it and rotates its keys. Creating more profiles comes in the next
     preview.</li>
@@ -1417,11 +1418,9 @@
     another port with <code>CONSOLE_PORT</code>, Keycloak refuses sign-in with "Invalid parameter:
     redirect_uri". If 8090 is taken, edit the realm files as described in the
     <a href="../../demo/#change-the-console-port">demo guide</a>. Fixed in the next preview.</li>
-<li><strong>A decrypt class cannot be deleted.</strong> The API has GET and PUT only, and DELETE answers<ol>
-<li>Workaround: PUT the class with <code>fieldRefs: []</code> and remove the grant. Fix planned for
-1.0.</li>
-</ol>
-</li>
+<li><strong>A decrypt class cannot be deleted.</strong> The API has GET and PUT only, and DELETE answers
+    <code>404</code>. Workaround: PUT the class with <code>fieldRefs: []</code> and remove the grant. Fix planned
+    for 1.0.</li>
 </ol>
 <h2 id="roots-console">roots-console<a class="headerlink" href="#roots-console" title="Permanent link">&para;</a></h2>
 <ul>
