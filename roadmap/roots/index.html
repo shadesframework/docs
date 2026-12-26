@@ -45,12 +45,6 @@
     
     
       
-        
-        
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
-        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
-      
     
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
@@ -266,6 +260,33 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="https://www.shadesframework.com/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Shades Framework website
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     
     
       
@@ -308,7 +329,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -330,14 +351,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -744,10 +765,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
             
   
   
@@ -765,8 +786,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -896,7 +917,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -918,14 +939,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="">
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1032,7 +1053,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" checked>
         
           
           <div class="md-nav__link md-nav__container">
@@ -1054,14 +1075,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="">
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_8">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1255,33 +1276,6 @@
   
 
     
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="https://www.shadesframework.com/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Shades Framework website
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
   </ul>
 </nav>
                   </div>
@@ -1423,6 +1417,18 @@ learn, and fixes the defects found while preparing it.</p>
 <td>Organisation listings and slow-query traces are scoped to the caller's organisations; thread dumps, metrics and the SPI listing are for platform administrators.</td>
 </tr>
 <tr>
+<td>SEC-8</td>
+<td>Fine-grained grants are assigned per organisation and apply only there.</td>
+</tr>
+<tr>
+<td>SEC-9</td>
+<td>A tenant administrator is bounded to the organisations its token names and the server knows.</td>
+</tr>
+<tr>
+<td>SEC-13</td>
+<td>A platform administrator runs the deployment only: it can plant, list and delete empty tenants and view their identity-provider settings, and cannot see or change anything inside a tenant.</td>
+</tr>
+<tr>
 <td>OPS-1</td>
 <td>The PostgreSQL JDBC driver is bundled in the image. Other drivers are supplied by the deployment.</td>
 </tr>
@@ -1469,6 +1475,10 @@ learn, and fixes the defects found while preparing it.</p>
 <tr>
 <td>OPS-28</td>
 <td>The exploration compose listens on localhost only.</td>
+</tr>
+<tr>
+<td>OPS-31</td>
+<td>Tenants, definitions, records and the encryption key survive a restart, a recreate and an upgrade of the compose stacks.</td>
 </tr>
 <tr>
 <td>SRC-5</td>
@@ -1542,6 +1552,10 @@ learn, and fixes the defects found while preparing it.</p>
 <td>DATA-20</td>
 <td><code>PATCH</code> honours <code>If-Match</code>, as <code>PUT</code> does.</td>
 </tr>
+<tr>
+<td>DATA-27</td>
+<td>A write whose row cannot be checked against the entity's filter is refused, and nothing is stored.</td>
+</tr>
 </tbody>
 </table>
 <h3 id="next-preview">Next preview<a class="headerlink" href="#next-preview" title="Permanent link">&para;</a></h3>
@@ -1561,49 +1575,27 @@ learn, and fixes the defects found while preparing it.</p>
 <td>OPS-20</td>
 <td>Memory use outside the Java heap stays bounded under heavy load.</td>
 </tr>
+<tr>
+<td>DATA-48</td>
+<td>An entity with an <code>as:field</code> derive rule can be read and saved back unchanged.</td>
+</tr>
+<tr>
+<td>SEC-21</td>
+<td>More crypto profiles than <code>default</code> can be created and used by encrypted fields.</td>
+</tr>
+<tr>
+<td>SEC-22</td>
+<td>An <code>AT_REST</code> field is written to its source as the plain value; roots keeps it encrypted.</td>
+</tr>
+<tr>
+<td>OPS-43</td>
+<td>The demo bundle and the exploration compose sign in on whatever console and Keycloak ports they are given.</td>
+</tr>
 </tbody>
 </table>
 <h3 id="known-limitations-of-the-preview">Known limitations of the preview<a class="headerlink" href="#known-limitations-of-the-preview" title="Permanent link">&para;</a></h3>
-<p>Numbers are stable: a fixed limitation keeps its number, and numbers are never reused.</p>
-<ol>
-<li><strong>Join push-down applies to views, SQL and inline queries only.</strong> A same-source join
-   written as an entity query is evaluated in memory, and relationship membership and
-   multi-way residual matching are not yet pluggable operators. Both land before 1.0 (QRY-2,
-   QRY-3).</li>
-<li><strong>The console's unsecured (auth-disabled) mode</strong> has no end-to-end test yet (CON-4).</li>
-<li><strong>Grove (distributed store), Loam (zero-cost malleable source) and enterprise licensing</strong>
-   are not in the preview.</li>
-<li><strong>Break-glass support access</strong> is planned for 1.1 (SEC-3).</li>
-<li><strong>Minor:</strong></li>
-<li>a metrics scrape can occasionally come back empty; diagnostics are in place (OPS-7);</li>
-<li><code>?expand=true</code> child nesting appears only on full-record reads.</li>
-<li><strong>The MySQL JDBC driver is not bundled</strong>, because of its licence. Supply it through the
-   mounted driver directory.</li>
-<li><strong>A query keeps running after its client disconnects or times out</strong>, holding CPU and
-   memory until it finishes. Fixed in the next preview (QRY-12).</li>
-<li><em>Removed: fixed in the preview.</em></li>
-<li><strong>Per-record audit history and as-of reads by record id work only for materialized
-   entities.</strong> For a live or cached entity they return 404; use the entity's own as-of query
-   instead. Fixed before 1.0 (DATA-13).</li>
-<li><strong>A cached entity with a numeric, decimal or date key can return old values after an API
-    update</strong> until the cache TTL passes. Text keys are unaffected. Fixed before 1.0 (DATA-15).</li>
-<li><strong>The server uses several GB of memory beyond its Java heap under heavy load.</strong> In the
-    benchmark at 50 concurrent users, a 12 GB heap needed a container of about 17 GB. Size
-    the container accordingly. Fixed in the next preview (OPS-20).</li>
-<li><strong>A simple SQL <code>SELECT</code> (no join, grouping, ordering or limit) returns every field</strong>, not
-    just the listed columns. Queries with a join, aggregate, <code>ORDER BY</code> or <code>LIMIT</code> project as
-    written. Fixed before 1.0 (QRY-16).</li>
-<li><strong>A materialized entity defined after the server starts is not loaded from its source</strong>
-    until the server restarts. Restart once after defining it; the demo bundle does this.
-    Fixed before 1.0 (SRC-8).</li>
-<li><strong>Views cannot be materialized through the API yet.</strong> Every view is computed when it is
-    read. Fixed before 1.0 (QRY-17).</li>
-<li><strong>Listing a live or cached entity, and a query, read the whole source result and then
-    return one page.</strong> On a large table each page costs a full read; use a filtered query.
-    Fixed before 1.0 (QRY-19).</li>
-<li><strong>The audit file grows without bound.</strong> Rotate or archive it outside roots. Fixed before
-    1.0 (OPS-29).</li>
-</ol>
+<p>The preview's known limitations are listed in
+<a href="../../releases/known-limitations/">Known limitations</a>.</p>
 <h2 id="10-general-availability">1.0 — General Availability<a class="headerlink" href="#10-general-availability" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1694,12 +1686,28 @@ learn, and fixes the defects found while preparing it.</p>
 <td>A write the source rejects for a constraint is reported as a client error naming the field.</td>
 </tr>
 <tr>
+<td>DATA-25</td>
+<td>Deleting a record through a write executor also deletes its dependent records and links, including aggregate deletes.</td>
+</tr>
+<tr>
+<td>DATA-28</td>
+<td>A server with an entity that has an <code>as:field</code> derive rule starts again after a restart.</td>
+</tr>
+<tr>
 <td>SEC-2</td>
 <td>One consistent wire format for field masks.</td>
 </tr>
 <tr>
-<td>SEC-7</td>
-<td>The agent catalog applies the same role rules as data access.</td>
+<td>SEC-10</td>
+<td>A platform administrator can re-bind a tenant whose own identity provider is lost, recorded where the tenant can see it, without gaining access to its data.</td>
+</tr>
+<tr>
+<td>SEC-11</td>
+<td>Every role gets exactly what the role model gives it: readers read data and the agent catalog; <code>app-developer</code> and <code>modeler</code> author entities, views and scheduled operations.</td>
+</tr>
+<tr>
+<td>SEC-12</td>
+<td>The server reports where a caller holds audit access, including grants assigned per organisation.</td>
 </tr>
 </tbody>
 </table>
