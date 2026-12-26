@@ -1686,12 +1686,20 @@ learn, and fixes the defects found while preparing it.</p>
 <td>A write the source rejects for a constraint is reported as a client error naming the field.</td>
 </tr>
 <tr>
+<td>DATA-23</td>
+<td>Reading a decrypted value is recorded in the audit log.</td>
+</tr>
+<tr>
 <td>DATA-25</td>
 <td>Deleting a record through a write executor also deletes its dependent records and links, including aggregate deletes.</td>
 </tr>
 <tr>
 <td>DATA-28</td>
 <td>A server with an entity that has an <code>as:field</code> derive rule starts again after a restart.</td>
+</tr>
+<tr>
+<td>DATA-50</td>
+<td>A live row carries only timestamps its source supplies; roots invents none.</td>
 </tr>
 <tr>
 <td>SEC-2</td>
@@ -1708,6 +1716,18 @@ learn, and fixes the defects found while preparing it.</p>
 <tr>
 <td>SEC-12</td>
 <td>The server reports where a caller holds audit access, including grants assigned per organisation.</td>
+</tr>
+<tr>
+<td>SEC-23</td>
+<td>The crypto profile list reports key tracks and key versions separately.</td>
+</tr>
+<tr>
+<td>SEC-24</td>
+<td>A tenant administrator reads an encrypted field only with a decrypt grant, like any other caller.</td>
+</tr>
+<tr>
+<td>SEC-25</td>
+<td>A decrypt class can be deleted; a grant naming a deleted class reveals nothing.</td>
 </tr>
 </tbody>
 </table>
