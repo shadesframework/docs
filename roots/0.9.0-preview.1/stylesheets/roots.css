@@ -1,0 +1,12 @@
+/* The family link in the roots header, back to the family landing page. */
+.md-header .sf-family-link {
+  align-self: center;
+  margin-right: 0.8rem;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--md-primary-bg-color--light);
+  border-radius: 0.2rem;
+  color: var(--md-primary-bg-color);
+  font-size: 0.7rem;
+  white-space: nowrap;
+}
+.md-header .sf-family-link:hover { background: rgba(255, 255, 255, 0.15); }

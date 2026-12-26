@@ -1,0 +1,1950 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="roots, the persistence and query core of Shades Framework, with its web console.">
+      
+      
+      
+        <link rel="canonical" href="https://docs.shadesframework.com/roots/latest/guide/console/">
+      
+      
+        <link rel="prev" href="../troubleshooting/">
+      
+      
+        <link rel="next" href="../keystore/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/home/roots.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Console - roots</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/roots.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  <meta property="og:title" content="Console - roots">
+  <meta property="og:image" content="https://docs.shadesframework.com/assets/images/home/roots.png">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#console-tour" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+          <aside class="md-banner md-banner--warning">
+            <div class="md-banner__inner md-grid md-typeset">
+              
+  You are not viewing the latest version of the roots documentation.
+  <a href="../../.."><strong>Go to the latest version.</strong></a>
+
+            </div>
+            <script>var el=document.querySelector("[data-md-component=outdated]"),base=new URL("../.."),outdated=__md_get("__outdated",sessionStorage,base);!0===outdated&&el&&(el.hidden=!1)</script>
+          </aside>
+        
+      </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="roots" class="md-header__button md-logo" aria-label="roots" data-md-component="logo">
+      
+  <img src="../../assets/images/home/roots.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            roots
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Console
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    <a class="sf-family-link" href="/">Shades Framework</a>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../.." class="md-tabs__link">
+          
+  
+  
+    
+  
+  Guide
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Console
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../keystore/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../demo/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Demo
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../releases/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Releases
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="roots" class="md-nav__button md-logo" aria-label="roots" data-md-component="logo">
+      
+  <img src="../../assets/images/home/roots.png" alt="logo">
+
+    </a>
+    roots
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../.." class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guide
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_1" id="__nav_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tenants/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Planting a tenant
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modelling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sources, entities and views
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../queries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Queries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../live-entities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Live and cached entities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../upgrading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upgrading between previews
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Console
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Console
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#signing-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Signing in
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#who-sees-which-screen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who sees which screen
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#application-screens" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Application screens
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Application screens">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#source-config" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Source Config
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#data-browser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data Browser
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#query-console" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Query Console
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#entity-modeling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Entity Modeling
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#view-modeling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        View Modeling
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scheduled-ops" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scheduled Ops
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#crypto-profiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Crypto Profiles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#audit-viewer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Audit Viewer
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#organisation-screens" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Organisation screens
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Organisation screens">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#monitoring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Monitoring
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#slow-queries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Slow Queries
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Security
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#grant-assignment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Grant Assignment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spi-explorer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SPI Explorer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#orgs-apps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Orgs &amp; Apps
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#plant-tenant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plant Tenant
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#api-explorer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API Explorer
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../benchmark/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../keystore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Keystore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dpop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DPoP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security notes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Demo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../releases/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Releases
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Releases
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../releases/0.9.0-preview.1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.9.0-preview.1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../releases/known-limitations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Known limitations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#signing-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Signing in
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#who-sees-which-screen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who sees which screen
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#application-screens" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Application screens
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Application screens">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#source-config" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Source Config
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#data-browser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data Browser
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#query-console" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Query Console
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#entity-modeling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Entity Modeling
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#view-modeling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        View Modeling
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scheduled-ops" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scheduled Ops
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#crypto-profiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Crypto Profiles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#audit-viewer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Audit Viewer
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#organisation-screens" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Organisation screens
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Organisation screens">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#monitoring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Monitoring
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#slow-queries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Slow Queries
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Security
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#grant-assignment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Grant Assignment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#spi-explorer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SPI Explorer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#orgs-apps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Orgs &amp; Apps
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#plant-tenant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plant Tenant
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#api-explorer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        API Explorer
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="console-tour">Console tour<a class="headerlink" href="#console-tour" title="Permanent link">&para;</a></h1>
+<p>roots-console is a client of the roots HTTP API. It shows each user only the screens their
+roles allow the server to answer, so two users of the same tenant can see different menus.</p>
+<h2 id="signing-in">Signing in<a class="headerlink" href="#signing-in" title="Permanent link">&para;</a></h2>
+<p>Enter your work email. The console routes you to your tenant's identity provider, or to the
+platform one; platform administrators use the link under the form. See
+<a href="../quickstart/#sign-in">sign in</a>.</p>
+<p><img alt="Sign-in page" src="../../assets/images/console/01-login.png" /></p>
+<p>With no tenant yet, a platform administrator sees <strong>Plant a tenant</strong>; see
+<a href="../tenants/">planting a tenant</a>.</p>
+<h2 id="who-sees-which-screen">Who sees which screen<a class="headerlink" href="#who-sees-which-screen" title="Permanent link">&para;</a></h2>
+<p>The menu has application screens, shown once you pick an application, and organisation
+screens.</p>
+<table>
+<thead>
+<tr>
+<th>Screen</th>
+<th>Shown to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Source Config</td>
+<td><code>admin</code></td>
+</tr>
+<tr>
+<td>Data Browser, Query Console</td>
+<td>Members with <code>app-user</code> or above</td>
+</tr>
+<tr>
+<td>Entity Modeling, View Modeling</td>
+<td><code>app-developer</code> and above, or <code>app-user</code> with the <code>modeler</code> flag</td>
+</tr>
+<tr>
+<td>Scheduled Ops</td>
+<td><code>app-developer</code> and above</td>
+</tr>
+<tr>
+<td>Crypto Profiles</td>
+<td><code>admin</code></td>
+</tr>
+<tr>
+<td>Audit Viewer</td>
+<td><code>admin</code>, or the <code>audit</code> grant</td>
+</tr>
+<tr>
+<td>Monitoring</td>
+<td>Platform administrators</td>
+</tr>
+<tr>
+<td>Slow Queries</td>
+<td><code>admin</code>, for their own organisations, and platform administrators</td>
+</tr>
+<tr>
+<td>Security</td>
+<td><code>admin</code>; platform administrators can view a tenant's profiles but not change them</td>
+</tr>
+<tr>
+<td>Grant Assignment</td>
+<td><code>admin</code></td>
+</tr>
+<tr>
+<td>Orgs &amp; Apps</td>
+<td><code>admin</code>; platform administrators see the tenant list and can delete an empty tenant</td>
+</tr>
+<tr>
+<td>Plant Tenant</td>
+<td>Platform administrators</td>
+</tr>
+<tr>
+<td>SPI Explorer</td>
+<td>Platform administrators</td>
+</tr>
+<tr>
+<td>API Explorer</td>
+<td>Every user except platform administrators</td>
+</tr>
+</tbody>
+</table>
+<p>A reader (a member with no role) sees only API Explorer.</p>
+<p>A platform administrator runs the deployment, not the tenants: it sees only Monitoring, Slow
+Queries, Security, SPI Explorer, Orgs &amp; Apps and Plant Tenant, and the server refuses it
+everything inside a tenant. See
+<a href="../security/#users-roles-and-organisations">users, roles and organisations</a>.</p>
+<p>Pick the organisation under <strong>Org / Tenant</strong> and, for an application screen, the application
+under <strong>Application</strong>, at the top of the menu.</p>
+<p>The examples below use three users of the <a href="../../demo/">demo bundle</a>: <code>scenario-admin</code>
+(<code>admin</code>), <code>auditor</code> (<code>app-user</code>, with the <code>audit</code> grant) and <code>root</code> (a platform
+administrator). Their tenant is the bundle's <code>acme</code>, but the applications and sources the
+examples name, such as <code>acme/shop</code> and its source <code>crm-db</code>, are not in the bundle, whose one
+application is <code>mfg</code>. Entity names in the examples will differ there. The demo page has a
+<a href="../../demo/#try-it-an-encrypted-field">walkthrough in <code>acme/mfg</code></a>. A refusal shows the
+server's answer to the call the screen makes.</p>
+<h2 id="application-screens">Application screens<a class="headerlink" href="#application-screens" title="Permanent link">&para;</a></h2>
+<h3 id="source-config">Source Config<a class="headerlink" href="#source-config" title="Permanent link">&para;</a></h3>
+<p>Lists the application's source profiles and edits them: databases, REST services, Kafka and JMS
+destinations, MongoDB databases and Camel endpoints. Credentials can be set but are never shown
+again. A profile supplied by the operator appears with origin <code>deployment</code> and cannot be edited
+here. See <a href="../modelling/">sources</a>.</p>
+<p><strong>Shown to</strong> <code>admin</code>.</p>
+<p><strong>Example.</strong> <code>scenario-admin</code> opens Source Config in <code>acme/shop</code>. The list shows the operator's
+<code>cmms</code> profile as inherited and not editable, and the application's own <code>crm-db</code> (a PostgreSQL
+database) with <strong>Edit</strong>, <strong>Delete</strong> and <strong>Refresh</strong>. <strong>+ New Profile</strong> adds another. <code>auditor</code>
+is refused: <code>403</code> "Requires tier ADMIN; caller has APP_USER".</p>
+<p><img alt="Source profile editor" src="../../assets/images/console/03-source-profile.png" /></p>
+<h3 id="data-browser">Data Browser<a class="headerlink" href="#data-browser" title="Permanent link">&para;</a></h3>
+<p>Lists an entity's or a view's records, twenty to a page, and opens an entity's record for
+editing. <strong>History</strong> on a record shows its versions and its state at a point in time (<strong>As
+of</strong>). A view is read-only here. An encrypted field is shown according to its reveal policy:
+always, always masked, or only to users who hold the matching decrypt grant.</p>
+<p><strong>Shown to</strong> members with <code>app-user</code> or above. An <code>app-user</code> can also create, change and delete
+records.</p>
+<p><strong>Example.</strong> <code>auditor</code> picks <code>customer</code> and sees Ada Ltd, region <code>EU</code>, at the top. <strong>+ New
+Record</strong> with a new <code>customerId</code>, a name and region <code>EU</code> creates the record (<code>201</code>).</p>
+<p><img alt="Data Browser" src="../../assets/images/console/07-data-browser.png" /></p>
+<p><img alt="Record editor" src="../../assets/images/console/08-record-editor.png" /></p>
+<h3 id="query-console">Query Console<a class="headerlink" href="#query-console" title="Permanent link">&para;</a></h3>
+<p>Runs a JSON or SQL query against the application and pages through the result, twenty rows at a
+time. The one query box takes either language and tells them apart itself; a row's child
+records can be expanded in place. See <a href="../queries/">queries</a>.</p>
+<p><strong>Shown to</strong> members with <code>app-user</code> or above.</p>
+<p><strong>Example.</strong> <code>auditor</code> runs:</p>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">region</span><span class="p">,</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="k">c</span><span class="p">.</span><span class="n">customerId</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">customers</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">customer</span><span class="w"> </span><span class="k">c</span><span class="w"> </span><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">region</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">customers</span><span class="w"> </span><span class="k">DESC</span>
+</code></pre></div>
+<p>The result is two rows: <code>EU 3</code>, then <code>US 1</code>.</p>
+<p><img alt="Query Console with a JSON query" src="../../assets/images/console/09-query-console-dsl.png" /></p>
+<p><img alt="Query Console with a SQL query" src="../../assets/images/console/09-query-console-sql.png" /></p>
+<h3 id="entity-modeling">Entity Modeling<a class="headerlink" href="#entity-modeling" title="Permanent link">&para;</a></h3>
+<p>Defines entities: their source, fields, keys, residency and relationships to other entities.
+Saving a change that removes fields or relationships lists them, and nothing is dropped until
+you tick every one and choose <strong>Confirm drop &amp; save</strong>. See <a href="../modelling/">entities</a>.</p>
+<p><strong>Shown to</strong> <code>app-developer</code> and above, or <code>app-user</code> with the <code>modeler</code> flag.</p>
+<p><strong>Example.</strong> <code>scenario-admin</code> chooses <strong>+ New Entity</strong> and defines <code>evt_store</code> on <code>crm-db</code>,
+residency <code>materialized</code>, with a record retention of 1000, a key field <code>evtId</code> and a field
+<code>text</code>. The server answers <code>201</code> with the stored definition. <code>auditor</code> is refused: <code>403</code>
+"Entity definition requires admin or modeler role".</p>
+<p><img alt="Entity editor" src="../../assets/images/console/04-entity-editor.png" /></p>
+<p><img alt="Relationship editor" src="../../assets/images/console/05-relationship-editor.png" /></p>
+<h3 id="view-modeling">View Modeling<a class="headerlink" href="#view-modeling" title="Permanent link">&para;</a></h3>
+<p>Builds views from entities and other views: sources, join, fields (taken from a source,
+grouped, collected, unwound or aggregated), order and a maximum number of rows. <strong>Query</strong> on a
+view opens it in the Query Console. See <a href="../modelling/">views</a>.</p>
+<p><strong>Shown to</strong> <code>app-developer</code> and above, or <code>app-user</code> with the <code>modeler</code> flag. Others can list
+and query views.</p>
+<p><strong>Example.</strong> <code>scenario-admin</code> chooses <strong>+ New View</strong> and defines <code>customers_per_region</code> over
+<code>customer</code>: a <code>GROUP_BY</code> field <code>region</code>, an <code>AGGREGATE</code> field <code>customers</code> counting
+<code>customerId</code>, ordered by <code>customers</code> descending. <code>auditor</code> queries it and gets <code>EU 3</code> first.</p>
+<p><img alt="View editor" src="../../assets/images/console/06-view-editor.png" /></p>
+<h3 id="scheduled-ops">Scheduled Ops<a class="headerlink" href="#scheduled-ops" title="Permanent link">&para;</a></h3>
+<p>Defines operations that copy records from one entity into another on an interval, and lists
+their runs. Each step names a source and a target, and can map target fields to source fields
+(<code>@@source.&lt;field&gt;</code>) or to fixed values, and filter the source rows. The interval is an
+ISO-8601 duration such as <code>PT1H</code>. <strong>Runs</strong> shows the last ten runs with rows read and written
+per step; <strong>Run now</strong> starts one immediately.</p>
+<p><strong>Shown to</strong> <code>app-developer</code> and above.</p>
+<p><strong>Example.</strong> <code>scenario-admin</code> chooses <strong>+ Define</strong> and creates <code>store_events</code>: interval <code>PT1H</code>,
+one step from <code>evt</code> (a materialized Kafka entity) to <code>evt_store</code>, mapping <code>evtId</code> to
+<code>@@source.evtId</code> and <code>text</code> to <code>@@source.msg</code>, with the filter
+<code>{ "ne": { "@@evt.evtId": "e9" } }</code>. <strong>Run now</strong>, then <strong>Runs</strong>, shows one <code>SUCCESS</code> run that
+read 4 rows and wrote 4. <code>auditor</code> is refused the list: <code>403</code> "Requires tier APP_DEVELOPER;
+caller has APP_USER".</p>
+<p><img alt="Scheduled Ops" src="../../assets/images/console/12-scheduled-ops.png" /></p>
+<h3 id="crypto-profiles">Crypto Profiles<a class="headerlink" href="#crypto-profiles" title="Permanent link">&para;</a></h3>
+<p>Lists the crypto profiles that encrypted fields use, with each key track and its current key,
+and rotates a track's key. In the preview there is one profile, <code>default</code>. Key material is
+never shown or returned by the API. Creating profiles comes in the next preview (known
+limitation <a href="../../releases/known-limitations/">36</a>, SEC-21). See <a href="../keystore/">keystore</a>.</p>
+<p><strong>Shown to</strong> <code>admin</code>.</p>
+<p><strong>Example.</strong> <code>scenario-admin</code> sees <code>default</code> with track <code>default</code> and current key <code>k1</code>.
+<strong>Rotate</strong> on the track shows "Rotated to k2." and makes <code>k2</code> the current key; values written
+before it still decrypt.</p>
+<h3 id="audit-viewer">Audit Viewer<a class="headerlink" href="#audit-viewer" title="Permanent link">&para;</a></h3>
+<p>Shows the change history of an application's records, filtered by actor, operation and time,
+with a record's version history and its state at a point in time. <strong>Export</strong> downloads an
+entity's entries. Entries are scoped to the organisation and application, each holds the full
+record at its version, and encrypted fields are masked as they are in the Data Browser.</p>
+<p><strong>Shown to</strong> <code>admin</code>, or the <code>audit</code> grant.</p>
+<p><strong>Example.</strong> <code>auditor</code> picks <code>evt_store</code> and sees the four <code>CREATE</code> entries written by the
+<code>store_events</code> run, each with actor <code>scheduled-op:acme/shop/store_events</code>, the operation that
+wrote it, and the record's fields.</p>
+<p><img alt="Audit Viewer" src="../../assets/images/console/13-audit-viewer.png" /></p>
+<h2 id="organisation-screens">Organisation screens<a class="headerlink" href="#organisation-screens" title="Permanent link">&para;</a></h2>
+<h3 id="monitoring">Monitoring<a class="headerlink" href="#monitoring" title="Permanent link">&para;</a></h3>
+<p>Shows the server's health, vitals (CPU, heap, uptime, requests and error rate) and its raw
+metrics grouped as JVM, HTTP, Query and System.</p>
+<p><strong>Shown to</strong> platform administrators.</p>
+<p><strong>Example.</strong> <code>root</code> opens Monitoring; the server's metrics answer <code>200</code>. <code>scenario-admin</code> is
+refused: <code>403</code> "This deployment-wide endpoint requires platform-admin privilege".</p>
+<p><img alt="Monitoring" src="../../assets/images/console/10-monitoring.png" /></p>
+<h3 id="slow-queries">Slow Queries<a class="headerlink" href="#slow-queries" title="Permanent link">&para;</a></h3>
+<p>Lists queries above the slow-query threshold, with a stage-by-stage waterfall and tuning
+suggestions for the stage that took longest. See <a href="../troubleshooting/">troubleshooting</a>.</p>
+<p><strong>Shown to</strong> <code>admin</code>, for their own organisations, and platform administrators.</p>
+<p><strong>Example.</strong> <code>root</code> sees a 2.2 s read of <code>SupplierMaster</code>, nearly all of it in the
+<code>source-read</code> stage. <code>auditor</code> is refused: <code>403</code> "Requires tier ADMIN; caller has APP_USER".</p>
+<p><img alt="Slow-query waterfall" src="../../assets/images/console/11-slow-query-waterfall.png" /></p>
+<h3 id="security">Security<a class="headerlink" href="#security" title="Permanent link">&para;</a></h3>
+<p>Lists the identity-provider profiles, with their DPoP setting. A tenant administrator edits the
+tenant's own profiles. A platform administrator also sees the deployment's profiles; the one
+set when the server starts is not editable here.</p>
+<p><strong>Shown to</strong> <code>admin</code>; platform administrators can view a tenant's profiles but not change them.</p>
+<p><strong>Example.</strong> <code>scenario-admin</code> sees <code>acme</code>'s profile <code>acme-mfg-realm</code> as editable. <code>root</code> sees
+the same profile as not editable, and the deployment profile <code>control-plane</code>, set at startup.</p>
+<p><img alt="Security &amp; Profiles" src="../../assets/images/console/14-security-profiles.png" /></p>
+<h3 id="grant-assignment">Grant Assignment<a class="headerlink" href="#grant-assignment" title="Permanent link">&para;</a></h3>
+<p>Gives users fine-grained grants in this organisation, such as <code>audit</code> or a decrypt grant for an
+encrypted field, and defines decrypt classes. A grant assigned here applies in this
+organisation only. See <a href="../security/">grants</a>.</p>
+<p><strong>Shown to</strong> <code>admin</code>.</p>
+<p><strong>Example.</strong> <code>scenario-admin</code> enters <code>auditor@acme.local</code> as the principal, chooses <strong>Load</strong>,
+enters <code>audit</code> and chooses <strong>Save</strong>. The server answers with the grants <code>["audit"]</code>.</p>
+<p><img alt="Grant Assignment" src="../../assets/images/console/15-grant-assignment.png" /></p>
+<h3 id="spi-explorer">SPI Explorer<a class="headerlink" href="#spi-explorer" title="Permanent link">&para;</a></h3>
+<p>Lists the server's extension points and the implementations found for each, with the property
+and environment variable that selects one.</p>
+<p><strong>Shown to</strong> platform administrators. A tenant administrator is refused (<code>403</code>).</p>
+<p><strong>Example.</strong> <code>root</code> sees <code>Store</code> (<code>SimpleStore</code>), <code>SchemaRegistryStore</code>
+(<code>JsonFileRegistryStore</code>), <code>OidcProfileConfig</code> (<code>disabled</code>, <code>json-file</code>) and <code>ClaimsMapper</code>
+(<code>default</code>). <code>scenario-admin</code> is refused: <code>403</code> "This deployment-wide endpoint requires
+platform-admin privilege".</p>
+<h3 id="orgs-apps">Orgs &amp; Apps<a class="headerlink" href="#orgs-apps" title="Permanent link">&para;</a></h3>
+<p>A tenant administrator creates and deletes child organisations and applications. A platform
+administrator sees the tenant list instead and can delete a tenant while it is empty.</p>
+<p><strong>Shown to</strong> <code>admin</code>; platform administrators see the tenant list and can delete an empty
+tenant.</p>
+<p><strong>Example.</strong> <code>scenario-admin</code> chooses <strong>+ New App</strong> with ID <code>sandbox</code> and display name
+<code>Sandbox</code>; it is listed beside <code>shop</code> and <code>mfg</code>, and deleting it succeeds. <code>root</code> sees the
+tenant <code>acme</code> (Acme Manufacturing).</p>
+<h3 id="plant-tenant">Plant Tenant<a class="headerlink" href="#plant-tenant" title="Permanent link">&para;</a></h3>
+<p>Creates a tenant from an organisation ID and an optional display name. See
+<a href="../tenants/">planting a tenant</a> for binding its identity provider afterwards.</p>
+<p><strong>Shown to</strong> platform administrators.</p>
+<p><strong>Example.</strong> <code>root</code> plants <code>globex</code> (Globex), and then deletes it from Orgs &amp; Apps while it is
+still empty. <code>scenario-admin</code> is refused: <code>403</code> "This operation requires platform-admin
+privilege".</p>
+<p><img alt="Plant Tenant" src="../../assets/images/console/02-plant-tenant.png" /></p>
+<h3 id="api-explorer">API Explorer<a class="headerlink" href="#api-explorer" title="Permanent link">&para;</a></h3>
+<p>Links to the server's API description (Swagger UI, <code>openapi.json</code> and <code>openapi.yaml</code>), shows
+whether the server is live, and lists the agent catalog: the entities the user can read, with
+their fields and their relationships (edges).</p>
+<p><strong>Shown to</strong> every user except platform administrators.</p>
+<p><strong>Example.</strong> <code>auditor</code> sees <code>acme/shop</code>'s entities in the catalog. Opening <code>customer</code> shows
+<code>customerId</code> as its key, the fields <code>name</code>, <code>region</code> and <code>email</code>, and the edges <code>orders</code>,
+<code>tags</code> and <code>segments</code>.</p>
+<p><img alt="API Explorer" src="../../assets/images/console/16-api-explorer.png" /></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../troubleshooting/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Troubleshooting">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Troubleshooting
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../keystore/" class="md-footer__link md-footer__link--next" aria-label="Next: Keystore">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Keystore
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; Shades Framework. roots and roots-console are licensed under BUSL-1.1 &mdash; see <a href="/roots/latest/licence/">Licence</a>. <a href="https://www.shadesframework.com/confirm-organization">Confirm organisation</a> &middot; <a href="https://www.shadesframework.com/privacy">Privacy</a>
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://www.shadesframework.com/" target="_blank" rel="noopener" title="Shades Framework website" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://www.shadesframework.com/contactus" target="_blank" rel="noopener" title="Contact us" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4l208 156a48 48 0 0 0 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48zM0 196v188c0 35.3 28.7 64 64 64h384c35.3 0 64-28.7 64-64V196L313.6 344.8c-34.1 25.6-81.1 25.6-115.2 0z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "content.code.copy", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": true, "default": "latest", "provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
