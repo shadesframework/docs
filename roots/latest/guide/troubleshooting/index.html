@@ -751,6 +751,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Memory and crashes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sizing-the-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sizing the server
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1222,6 +1239,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Memory and crashes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sizing-the-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sizing the server
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1342,6 +1376,27 @@ process exits. Copy them out with:</p>
 </code></pre></div>
 <p>The server needs memory beyond its Java heap under heavy load; size the container for it
 (known limitation 11).</p>
+<h3 id="sizing-the-server">Sizing the server<a class="headerlink" href="#sizing-the-server" title="Permanent link">&para;</a></h3>
+<p>Set the Java heap with <code>-Xms</code> and <code>-Xmx</code> through <code>JAVA_TOOL_OPTIONS</code> on the <code>roots-server</code>
+service, in your compose file:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">services</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">roots-server</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">environment</span><span class="p">:</span>
+<span class="w">      </span><span class="c1"># 12 GB is the size the benchmark used; set a size that fits your container.</span>
+<span class="w">      </span><span class="nt">JAVA_TOOL_OPTIONS</span><span class="p">:</span><span class="w"> </span><span class="s">"-Xms12g</span><span class="nv"> </span><span class="s">-Xmx12g"</span>
+</code></pre></div>
+<ul>
+<li>Without it, Java uses a quarter of the container's memory as heap, so extra container memory
+  goes mostly unused. The exploration compose file sets no heap size.</li>
+<li>Leave headroom beyond the heap. The server uses memory outside it under heavy load
+  (<a href="../../releases/known-limitations/">known limitation 11</a>), so the container limit must be
+  larger than <code>-Xmx</code>.</li>
+<li>Live datasets keep no rows in the heap between requests, but a list or a query reads the
+  whole source result into memory first
+  (<a href="../../releases/known-limitations/">known limitation 15</a>). Cached and materialized datasets
+  keep their rows in the heap.</li>
+<li>The benchmark ran with a 12 GB heap. Smaller heaps were not measured.</li>
+</ul>
 <h2 id="sign-in-problems">Sign-in problems<a class="headerlink" href="#sign-in-problems" title="Permanent link">&para;</a></h2>
 <table>
 <thead>

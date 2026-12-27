@@ -1359,8 +1359,20 @@ role.</p>
 </tr>
 </tbody>
 </table>
-<p>The PostgreSQL JDBC driver is part of the server image. Other JDBC drivers, MySQL's among
-them, are supplied by your deployment through the server's driver directory.</p>
+<p>The PostgreSQL JDBC driver is part of the server image. Other drivers and connectors are
+supplied by your deployment, in one of two directories of the server container:</p>
+<ul>
+<li><strong>JDBC drivers</strong>, MySQL's among them, go in <code>ROOTS_LIB_DIR</code> (default <code>/opt/roots/lib</code>).
+  That directory holds the bundled PostgreSQL driver, so mounting a directory over it hides
+  that driver: the mounted directory must carry every driver you still need.</li>
+<li><strong>Camel component jars</strong>, such as the Amazon S3, Azure Blob Storage and Google Cloud
+  Storage connectors and other Camel components, go in <code>ROOTS_PLUGIN_DIR</code> (default
+  <code>/opt/roots/plugins</code>, empty in the image). The object-store components are not bundled.
+  If a <code>camel</code> source names a component that is not there, the error names the missing scheme
+  and points at <code>ROOTS_PLUGIN_DIR</code>.</li>
+</ul>
+<p>In <code>0.9.0-preview.1</code>, the object-store components were tested against S3-, Azure Blob- and
+GCS-compatible emulators only.</p>
 <p>Credentials are write-only: <code>password</code>, <code>secret</code>, <code>client_secret</code>, <code>token</code>, <code>api_key</code>,
 <code>private_key</code>, <code>passphrase</code>, <code>connection-string</code> and similar fields are never returned by any
 read. A profile has a version, returned as its <code>ETag</code> (<code>"v1"</code>, <code>"v2"</code>, ...). To change a

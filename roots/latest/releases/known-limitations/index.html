@@ -1173,15 +1173,19 @@
    QRY-3).</li>
 <li><strong>The console's unsecured (auth-disabled) mode</strong> has no end-to-end test yet (CON-4).</li>
 <li><strong>Grove (distributed store), Loam (zero-cost malleable source) and enterprise licensing</strong>
-   are not in the preview.</li>
+   are not in the preview. Run one roots server per deployment, and scale it up with more CPU
+   and memory. Several servers do not share materialized data, schema changes, the
+   multi-source write log or token replay protection. Running roots on many nodes is planned
+   for 3.0 as Grove, an Enterprise component.</li>
 <li><strong>Break-glass support access</strong> is planned for 1.1 (SEC-3).</li>
 <li><strong>Minor:</strong><ul>
 <li>a metrics scrape can occasionally come back empty; diagnostics are in place (OPS-7);</li>
 <li><code>?expand=true</code> child nesting appears only on full-record reads.</li>
 </ul>
 </li>
-<li><strong>The MySQL JDBC driver is not bundled</strong>, because of its licence. Supply it through the
-   mounted driver directory.</li>
+<li><strong>The MySQL JDBC driver is not bundled</strong>, because of its licence. Supply it in
+   <code>ROOTS_LIB_DIR</code> (default <code>/opt/roots/lib</code>). See
+   <a href="../../guide/modelling/#sources">sources</a>.</li>
 <li><strong>A query keeps running after its client disconnects or times out</strong>, holding CPU and
    memory until it finishes. Fixed in the next preview (QRY-12).</li>
 <li><em>Removed: fixed in the preview.</em></li>
@@ -1294,6 +1298,10 @@
 <li><strong>A decrypt class cannot be deleted.</strong> The API has GET and PUT only, and DELETE answers
     <code>404</code>. Workaround: PUT the class with <code>fieldRefs: []</code> and remove the grant. Fixed before
     1.0 (SEC-25).</li>
+<li><strong>A write across several sources is not undone if the server stops part-way through.</strong>
+    If a step fails while the server is running, roots undoes the steps already done. The
+    record of those steps is kept in memory only, so if the server stops mid-write, the steps
+    already done stay in their sources after restart. Planned for 1.0 (DATA-51).</li>
 </ol>
 <h2 id="roots-console">roots-console<a class="headerlink" href="#roots-console" title="Permanent link">&para;</a></h2>
 <ul>
