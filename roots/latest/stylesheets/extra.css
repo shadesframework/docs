@@ -58,6 +58,29 @@
   text-decoration: underline;
 }
 
+/* The theme lays a section's pages flush with the top-level items, so they read as siblings of
+   the section. Indent them under their section heading: on wide screens, where the section
+   stays open in the sidebar, and in the phone drawer, where it opens as its own panel. */
+@media screen and (min-width: 76.25em) {
+  [dir="ltr"] .md-nav--primary .md-nav__item--section > .md-nav {
+    margin-left: 0.6rem;
+  }
+
+  [dir="rtl"] .md-nav--primary .md-nav__item--section > .md-nav {
+    margin-right: 0.6rem;
+  }
+}
+
+@media screen and (max-width: 76.234375em) {
+  [dir="ltr"] .md-nav--primary .md-nav__item--nested > .md-nav > .md-nav__list > .md-nav__item > .md-nav__link {
+    padding-left: 1.4rem;
+  }
+
+  [dir="rtl"] .md-nav--primary .md-nav__item--nested > .md-nav > .md-nav__list > .md-nav__item > .md-nav__link {
+    padding-right: 1.4rem;
+  }
+}
+
 .md-typeset h1,
 .md-typeset h2,
 .md-typeset h3 {

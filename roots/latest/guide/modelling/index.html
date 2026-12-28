@@ -691,6 +691,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#catalog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Catalog
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1291,6 +1302,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#catalog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Catalog
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1749,6 +1771,26 @@ through the API yet (known limitation 14). A view over a <code>live</code> or <c
 source's current state; over a <code>materialized</code> entity, the stored copy.</p>
 <p>When sources sit in the same database, roots pushes the join down to that database for views,
 SQL and inline queries.</p>
+<h2 id="catalog">Catalog<a class="headerlink" href="#catalog" title="Permanent link">&para;</a></h2>
+<p>The catalog lets a person or an agent discover what is modelled without reading the
+definitions one by one. It is built from the descriptions you write, so roots requires a
+<code>description</code> on every entity, field, relationship and view. A definition without one is
+refused with <code>422 INVALID_DEFINITION</code>. Helper fields that roots manages itself are exempt.</p>
+<p><code>GET /_catalog</code> lists the entities in every organisation you can open. It lists entities only:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="w"> </span><span class="nt">"entities"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nt">"org"</span><span class="p">:</span><span class="w"> </span><span class="s2">"acme"</span><span class="p">,</span><span class="w"> </span><span class="nt">"app"</span><span class="p">:</span><span class="w"> </span><span class="s2">"crm"</span><span class="p">,</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"customer"</span><span class="p">,</span><span class="w"> </span><span class="nt">"displayName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Customer"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"A customer account."</span><span class="p">,</span><span class="w"> </span><span class="nt">"fieldCount"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="nt">"edgeCount"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="p">}</span>
+<span class="p">]</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<p><code>GET /_catalog/{org}/{app}/{entity}/_describe</code> returns one entity: its <code>org</code>, <code>app</code> and
+<code>name</code>, and its <code>displayName</code> and <code>description</code> when set, then its <code>fields</code> (<code>name</code>, <code>type</code>,
+<code>isKey</code>, <code>encrypted</code>, <code>description</code>) and its <code>edges</code> (<code>name</code>, <code>childEntity</code>, <code>strength</code>,
+<code>cardinality</code>, <code>joinMapping</code>, <code>description</code>). An unknown entity answers <code>404</code>.</p>
+<p>Both calls follow the same <a href="../security/#organisations-come-from-groups">organisation rules</a> as
+entity definitions: you see only what you could open there, and the platform administrator
+sees none. The catalog describes the model only. It never returns records,
+credentials or keys; an encrypted field is marked <code>"encrypted": true</code> and nothing more.</p>
+<p>Views are not listed in the catalog yet.</p>
 
 
 
@@ -1824,7 +1866,7 @@ SQL and inline queries.</p>
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; Shades Framework. roots and roots-console are licensed under BUSL-1.1 &mdash; see <a href="/roots/latest/licence/">Licence</a>. <a href="https://www.shadesframework.com/confirm-organization">Confirm organisation</a> &middot; <a href="https://www.shadesframework.com/privacy">Privacy</a>
+      Copyright &copy; Shades Framework. roots and roots-console are licensed under BUSL-1.1 &mdash; see <a href="/roots/latest/licence/">Licence</a>. <a href="https://www.shadesframework.com/confirm-organization">Source access</a> &middot; <a href="https://www.shadesframework.com/privacy">Privacy</a>
     </div>
   
   
