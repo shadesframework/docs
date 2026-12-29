@@ -899,6 +899,10 @@ learn, and fixes the defects found while preparing it.</p>
 <td>An <code>AT_REST</code> field is written to its source as the plain value; roots keeps it encrypted.</td>
 </tr>
 <tr>
+<td>SEC-26</td>
+<td>A tenant administrator can see who holds grants in the organisation.</td>
+</tr>
+<tr>
 <td>OPS-43</td>
 <td>The demo bundle and the exploration compose sign in on whatever console and Keycloak ports they are given.</td>
 </tr>
@@ -957,6 +961,18 @@ learn, and fixes the defects found while preparing it.</p>
 <td>Query provenance lists only the columns a query returns.</td>
 </tr>
 <tr>
+<td>QRY-34</td>
+<td>A query can combine conditions on different entities and relationships with OR, not only AND.</td>
+</tr>
+<tr>
+<td>QRY-36</td>
+<td>A list aggregate.</td>
+</tr>
+<tr>
+<td>QRY-38</td>
+<td>Aggregates over unwound array values.</td>
+</tr>
+<tr>
 <td>OPS-6</td>
 <td>Nested/expanded reads appear in the slow-query profiler.</td>
 </tr>
@@ -983,6 +999,14 @@ learn, and fixes the defects found while preparing it.</p>
 <tr>
 <td>SRC-8</td>
 <td>Entities defined on a running server are loaded from their sources without a restart.</td>
+</tr>
+<tr>
+<td>SRC-12</td>
+<td>Org-wide and deployment-wide source connections can be created and changed through the API, not only in the deployment's configuration file.</td>
+</tr>
+<tr>
+<td>SRC-16</td>
+<td>A published extension API and guide, so anyone can build a source or store adapter.</td>
 </tr>
 <tr>
 <td>DATA-1</td>
@@ -1015,6 +1039,22 @@ learn, and fixes the defects found while preparing it.</p>
 <tr>
 <td>DATA-28</td>
 <td>A server with an entity that has an <code>as:field</code> derive rule starts again after a restart.</td>
+</tr>
+<tr>
+<td>DATA-39</td>
+<td>Changes that arrive from a source are kept in record history, so as-of reads see them.</td>
+</tr>
+<tr>
+<td>DATA-42</td>
+<td>Materialized records are addressed by their business key.</td>
+</tr>
+<tr>
+<td>DATA-43</td>
+<td>Creating a record never overwrites an existing one, on every source.</td>
+</tr>
+<tr>
+<td>DATA-45</td>
+<td>The agent catalog carries field units, allowed values, examples and references, and refuses descriptions that only repeat the name.</td>
 </tr>
 <tr>
 <td>DATA-50</td>
@@ -1091,6 +1131,10 @@ learn, and fixes the defects found while preparing it.</p>
 <td>OPS-12</td>
 <td>Metrics and slow-query endpoints stay responsive when the server is saturated.</td>
 </tr>
+<tr>
+<td>DATA-53</td>
+<td>An entity defined at an organisation is shared, with its records, by every app and child organisation beneath it.</td>
+</tr>
 </tbody>
 </table>
 <h2 id="20">2.0<a class="headerlink" href="#20" title="Permanent link">&para;</a></h2>
@@ -1132,7 +1176,7 @@ learn, and fixes the defects found while preparing it.</p>
 </tr>
 <tr>
 <td>SEC-4</td>
-<td>A tenant email-domain registry for login routing.</td>
+<td>A tenant registers the email domains it owns, so sign-in finds it even when a domain does not match its organisation id.</td>
 </tr>
 </tbody>
 </table>

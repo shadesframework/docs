@@ -990,28 +990,37 @@ only Docker.</p>
 <h3 id="how-do-i-get-the-source">How do I get the source?<a class="headerlink" href="#how-do-i-get-the-source" title="Permanent link">&para;</a></h3>
 <p>Source access covers the shipped products, today roots with roots-console; a new product
 joins at its first preview. It is for organisations that have evaluated roots and run it or
-plan to, and for students with a supervised project. See
-<a href="/roots/latest/licence/#source-access">who qualifies</a>, then request it on the
+plan to. See <a href="/roots/latest/licence/#source-access">who qualifies</a>, then request it on the
 <a href="https://www.shadesframework.com/confirm-organization">source-access request page</a> of
 shadesframework.com.</p>
-<p>When you are confirmed, you accept the source-access terms by e-signature: an authorised
-signatory signs for an organisation, and a student signs as an individual. See
-<a href="/roots/latest/licence/#source-access">source access</a>.</p>
+<p>Students get no standing read-only access to the source. A university project uses the public
+images and the documentation. Research that needs the internals goes through the organisation
+route.</p>
+<p>When you are confirmed, an authorised signatory accepts the source-access terms by
+e-signature. See <a href="/roots/latest/licence/#source-access">source access</a>.</p>
 <h3 id="where-do-i-report-an-issue">Where do I report an issue?<a class="headerlink" href="#where-do-i-report-an-issue" title="Permanent link">&para;</a></h3>
-<p>Organisations and students with source access use the issue trackers named in their
-invitation; everyone else, and every security report, uses the
+<p>Organisations with source access use the issue trackers named in their invitation; everyone
+else, students included, and every security report, uses the
 <a href="https://www.shadesframework.com/contactus">contact form</a>. See
 <a href="/roots/latest/licence/#issues-and-contributions">issues and contributions</a>.</p>
 <h3 id="can-i-contribute">Can I contribute?<a class="headerlink" href="#can-i-contribute" title="Permanent link">&para;</a></h3>
 <p>The preview accepts issue reports only, not code. Code contributions will need a contributor
-licence agreement, which does not exist yet. Once it does, students may contribute code too.
-Each student needs written permission from the university office responsible for
-intellectual property; a supervisor's email alone is not enough.</p>
+licence agreement, which does not exist yet. Once code contributions open, only students and
+organisations may contribute, not other individuals. An organisation's authorised signatory
+signs the corporate agreement and names the people who will contribute. A student applies with
+a university email and a proposed contribution, signs the individual agreement, and answers
+four questions about the context of the work. See
+<a href="/roots/latest/licence/#contributing-code-when-it-opens">contributing code, when it opens</a>.</p>
 <h2 id="preview-and-ga">Preview and GA<a class="headerlink" href="#preview-and-ga" title="Permanent link">&para;</a></h2>
 <h3 id="what-is-a-developer-preview">What is a Developer Preview?<a class="headerlink" href="#what-is-a-developer-preview" title="Permanent link">&para;</a></h3>
 <p>A pre-release numbered <code>0.9.0-preview.N</code>. It is for evaluation and has
-<a href="/roots/latest/releases/known-limitations/">known limitations</a>. A preview never moves the <code>latest</code> image
-tag.</p>
+<a href="/roots/latest/releases/known-limitations/">known limitations</a>.</p>
+<p>The images are <code>ghcr.io/shadesframework/roots-server:0.9.0-preview.1</code> and
+<code>ghcr.io/shadesframework/roots-console:0.9.0-preview.1</code>. Always give the full tag. A preview
+never moves the image tag <code>latest</code>, which moves only at General Availability, so a bare image
+name does not pull.</p>
+<p>The word "latest" in the documentation's version menu, and in addresses like <code>/roots/latest/</code>,
+means something else: the newest documentation version, previews included.</p>
 <p>Previews may change APIs, definitions and storage formats without a migration path. Each
 preview's release notes say what changed and how to move. The keystore volume always carries
 over.</p>
