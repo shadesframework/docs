@@ -1171,7 +1171,7 @@
    written as an entity query is evaluated in memory, and relationship membership and
    multi-way residual matching are not yet pluggable operators. Both land before 1.0 (QRY-2,
    QRY-3).</li>
-<li><strong>The console's unsecured (auth-disabled) mode</strong> has no end-to-end test yet (CON-4).</li>
+<li><strong>The console's unsecured (auth-disabled) mode</strong> has no end-to-end test yet (RCON-4).</li>
 <li><strong>Grove (distributed store), Loam (zero-cost malleable source) and enterprise licensing</strong>
    are not in the preview. Run one roots server per deployment, and scale it up with more CPU
    and memory. Several servers do not share materialized data, schema changes, the
@@ -1223,21 +1223,21 @@
     (DATA-25).</li>
 <li><em>Removed: fixed in the preview.</em></li>
 <li><strong>The console hides the Audit Viewer from a user whose <code>audit</code> grant was assigned in an
-    organisation</strong>; the audit API still answers them. Fixed before 1.0 (SEC-12, CON-22).</li>
+    organisation</strong>; the audit API still answers them. Fixed before 1.0 (SEC-12, RCON-22).</li>
 <li><strong>Only the <code>app-user</code> and <code>admin</code> roles get exactly what the role model gives them.</strong> A
     reader cannot read records or run queries, an <code>app-developer</code> cannot define entities, and
     a <code>modeler</code> cannot remove entities or, without <code>app-developer</code>, author views and
     scheduled operations. The server is never more permissive than the model. Use <code>app-user</code>
     or <code>admin</code> in the preview. See
     <a href="../../guide/security/#in-the-preview">users, roles and organisations</a>. Fixed before 1.0
-    (SEC-11, CON-23).</li>
+    (SEC-11, RCON-23).</li>
 <li><strong>The console cannot open, edit, show the history of or delete a live or cached record
     whose key contains <code>/</code>, <code>?</code>, <code>#</code> or <code>%</code>, or has a date-time part.</strong> For <code>?</code>, <code>#</code> and <code>%</code>,
     use the API with the key URL-encoded (<code>%3F</code>, <code>%23</code>, <code>%25</code>). A key containing <code>/</code>, which
     includes every date-time key part (its text form is <code>yyyy/MM/dd HH:mm:ss</code>), cannot be
     addressed by id at all: the server does not accept an encoded <code>/</code> (<code>%2F</code>) in a record id.
     Use keys without <code>/</code> and without date-time parts in the preview. Fixed before 1.0
-    (CON-26).</li>
+    (RCON-26).</li>
 <li><strong>A source profile created through the API or the console needs a literal password, and
     stores it unencrypted.</strong> Put real credentials in <code>source-profiles.json</code> instead. Fixed
     before 1.0.</li>
@@ -1310,7 +1310,7 @@
 <li>The join push-down toggle does not yet show whether the source supports it. On a source that
   does not, the toggle has no effect and never produces wrong results.</li>
 <li>The record editor shows and takes a timestamp as a number of milliseconds. Fixed in the next
-  preview (CON-15).</li>
+  preview (RCON-15).</li>
 <li>The Audit Viewer, the navigation and record addressing follow roots limitations 22, 23 and 24,
   Source Config follows roots limitation 25, Crypto Profiles follows roots limitation 36 and
   Entity Modeling follows roots limitation 39.</li>

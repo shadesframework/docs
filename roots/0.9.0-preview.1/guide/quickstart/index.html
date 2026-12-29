@@ -1370,7 +1370,8 @@ before you change anything about how it is exposed.</p>
   <a href="../troubleshooting/#change-the-console-port">change the console port</a> (known limitation
   <a href="../../releases/known-limitations/">41</a>).</li>
 <li>No Java, Maven or source code. With the Developer Preview, the stack runs from public images,
-  <code>ghcr.io/shadesframework/roots-server</code> and <code>ghcr.io/shadesframework/roots-console</code>.</li>
+  <code>ghcr.io/shadesframework/roots-server:0.9.0-preview.1</code> and
+  <code>ghcr.io/shadesframework/roots-console:0.9.0-preview.1</code>.</li>
 </ul>
 <h2 id="start-the-stack">Start the stack<a class="headerlink" href="#start-the-stack" title="Permanent link">&para;</a></h2>
 <h3 id="download">Download<a class="headerlink" href="#download" title="Permanent link">&para;</a></h3>
@@ -1462,6 +1463,10 @@ same tenants, definitions and records, and encrypted values still decrypt. See
 encrypted under it can no longer be read. See <a href="../keystore/">Keystore</a>.</p>
 </div>
 <h3 id="running-the-image-on-its-own">Running the image on its own<a class="headerlink" href="#running-the-image-on-its-own" title="Permanent link">&para;</a></h3>
+<p>Pull the image by its full tag. The image has no <code>latest</code> tag during the preview, so a bare
+image name fails with <code>manifest unknown</code>:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>pull<span class="w"> </span>ghcr.io/shadesframework/roots-server:0.9.0-preview.1
+</code></pre></div>
 <p>With a plain <code>docker run</code>, the image's packaged home is in memory: the records of entities
 kept in roots are lost when the server stops. Definitions default to <code>/var/roots/registry</code>
 and the key to <code>/var/roots/keystore</code>. To keep them, mount a volume on each, and point the
