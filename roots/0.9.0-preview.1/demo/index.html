@@ -1340,6 +1340,8 @@ it is downloaded from Maven Central and checked against a pinned SHA-256.</p>
 <h2 id="run-it">Run it<a class="headerlink" href="#run-it" title="Permanent link">&para;</a></h2>
 <p>Unzip the download. On Linux without <code>unzip</code>: <code>sudo apt-get install -y unzip</code>, or
 <code>python3 -m zipfile -e manufacturing-demo-0.9.0-preview.1-r2.zip .</code></p>
+<p>The Python route does not keep the start script's run permission. If you used it, start the demo
+with <code>bash start.sh</code> instead of <code>./start.sh</code>.</p>
 <p>Then run the start script from its folder, <code>manufacturing-demo-0.9.0-preview.1-r2</code>:</p>
 <div class="highlight"><pre><span></span><code>./start.sh<span class="w">        </span><span class="c1"># Windows: ./start.ps1</span>
 </code></pre></div>
