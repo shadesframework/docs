@@ -2,22 +2,26 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://docs.shadesframework.com/</loc>
-         <lastmod>2026-12-29</lastmod>
+         <lastmod>2026-12-30</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.shadesframework.com/community/</loc>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://docs.shadesframework.com/faq/</loc>
-         <lastmod>2026-12-29</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://docs.shadesframework.com/roadmap/</loc>
-         <lastmod>2026-12-29</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://docs.shadesframework.com/roadmap/console/</loc>
-         <lastmod>2026-12-29</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
     <url>
          <loc>https://docs.shadesframework.com/roadmap/roots/</loc>
-         <lastmod>2026-12-29</lastmod>
+         <lastmod>2026-12-30</lastmod>
     </url>
 </urlset>
