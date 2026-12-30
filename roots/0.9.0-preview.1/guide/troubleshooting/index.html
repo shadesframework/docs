@@ -1366,6 +1366,9 @@ suggestions. The last 100 are kept.</p>
 <li><code>ROOTS_SLOW_QUERY_THRESHOLD_MS</code> sets the threshold in milliseconds. The default is 500. A
   value that is not a non-negative number is ignored, with a warning in the log.</li>
 <li>On a small data set, set it to <code>1</code> so every query leaves a waterfall to look at.</li>
+<li>To do that in the manufacturing demo, start it with
+  <code>ROOTS_SLOW_QUERY_THRESHOLD_MS=1 ./start.sh</code>, or on Windows
+  <code>$env:ROOTS_SLOW_QUERY_THRESHOLD_MS = '1'; ./start.ps1</code>.</li>
 <li>Open <strong>Slow Queries</strong> in the console to see them. See the <a href="../console/">console tour</a>.</li>
 </ul>
 <h2 id="memory-and-crashes">Memory and crashes<a class="headerlink" href="#memory-and-crashes" title="Permanent link">&para;</a></h2>
@@ -1502,12 +1505,11 @@ port applies once Keycloak is healthy.</p>
 <tr>
 <td><code>docker compose down -v</code></td>
 <td>Deletes the three volumes: the records, the definitions and the key.</td>
-<td>Deletes the databases and the key. It leaves the definitions and the audit log, which the demo keeps in its <code>config</code> folder: also delete <code>config/orgs</code> and <code>config/audit.log</code>.</td>
+<td>Deletes everything: the databases, the definitions, the audit log and the key. Nothing is left to delete by hand.</td>
 </tr>
 </tbody>
 </table>
-<p>The next start creates whatever was deleted. A later release moves the demo's definitions and
-audit log to volumes.</p>
+<p>The next start creates whatever was deleted.</p>
 <div class="admonition danger">
 <p class="admonition-title"><code>down -v</code> deletes the key</p>
 <p>The key encrypts field values, and values encrypted under it cannot be read once it is

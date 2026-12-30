@@ -1128,6 +1128,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#demo-bundle-revision-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Demo bundle revision 2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#coming-in-the-next-preview" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1303,6 +1314,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#demo-bundle-revision-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Demo bundle revision 2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#coming-in-the-next-preview" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1414,9 +1436,9 @@ over. See <a href="../../guide/upgrading/">upgrading between previews</a>.</p>
 <li>The API reference covers every endpoint the server exposes (OPS-17), including the
   thread-dump diagnostic endpoint (OPS-4).</li>
 <li>Tenants, definitions, records and the encryption key survive a restart, a recreate and an
-  upgrade of the compose stacks: <code>docker compose down</code> keeps everything. For the exploration
-  stack, <code>down -v</code> deletes everything, the key included; the demo keeps its definitions and
-  audit log in its <code>config</code> folder (OPS-31). See <a href="../../guide/quickstart/#your-data">your data</a>
+  upgrade of the compose stacks: <code>docker compose down</code> keeps everything. <code>docker compose
+  down -v</code> deletes everything, the key included, in the exploration stack and in the demo
+  (OPS-31). See <a href="../../guide/quickstart/#your-data">your data</a>
   and <a href="../../guide/troubleshooting/#stop-and-reset">stop and reset</a>.</li>
 </ul>
 <h2 id="roots-console">roots-console<a class="headerlink" href="#roots-console" title="Permanent link">&para;</a></h2>
@@ -1433,6 +1455,21 @@ over. See <a href="../../guide/upgrading/">upgrading between previews</a>.</p>
 <li>A platform administrator sees only the platform screens: planting, the tenant list,
   security settings and diagnostics. Planting a tenant lands on the tenant list (RCON-24).</li>
 </ul>
+<h2 id="demo-bundle-revision-2">Demo bundle revision 2<a class="headerlink" href="#demo-bundle-revision-2" title="Permanent link">&para;</a></h2>
+<p>The demo bundle was reissued as <code>manufacturing-demo-0.9.0-preview.1-r2.zip</code> (39,629 bytes,
+SHA-256 <code>27747d95fbbd9ab3b08468151820509c756d92a0d2882048ffa8c81f1cf7e2f8</code>). It replaces
+<code>manufacturing-demo-0.9.0-preview.1.zip</code> (SHA-256
+<code>bda1ca36b895672b946ab1646f976358c2aa12c9a7b48e4d8fba138242f9531f</code>).</p>
+<p>r2 corrects the demo bundle only:</p>
+<ul>
+<li>It starts on Linux without changing folder permissions or using sudo.</li>
+<li>It keeps the entity definitions and the audit log in a volume, so
+  <code>docker compose down -v</code> is the whole reset.</li>
+<li>If a start fails or is interrupted, it prints the one command that resets it.</li>
+<li>It passes the slow-query setting through to roots.</li>
+<li>It gives the databases longer to start.</li>
+</ul>
+<p>The images and their digests are unchanged. See <a href="../../demo/">the demo</a>.</p>
 <h2 id="coming-in-the-next-preview">Coming in the next preview<a class="headerlink" href="#coming-in-the-next-preview" title="Permanent link">&para;</a></h2>
 <p>See the roadmap's <a href="/roadmap/roots/#next-preview">next preview</a>.</p>
 

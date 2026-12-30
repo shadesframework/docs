@@ -1276,13 +1276,13 @@
 with the console and sign-in. It shows cross-source entities, views and queries on a fixed data
 set, so every copy of the demo holds the same records.</p>
 <h2 id="download">Download<a class="headerlink" href="#download" title="Permanent link">&para;</a></h2>
-<p><a href="manufacturing-demo-0.9.0-preview.1.zip">manufacturing-demo-0.9.0-preview.1.zip</a> (38,283 bytes)</p>
-<p>SHA-256: <code>bda1ca36b895672b946ab1646f976358c2aa12c9a7b48e4d8fba138242f9531f</code></p>
+<p><a href="manufacturing-demo-0.9.0-preview.1-r2.zip">manufacturing-demo-0.9.0-preview.1-r2.zip</a> (39,629 bytes)</p>
+<p>SHA-256: <code>27747d95fbbd9ab3b08468151820509c756d92a0d2882048ffa8c81f1cf7e2f8</code></p>
 <p>Check the download against that value before you unzip it. Compare the hashes without regard to
 case, because <code>Get-FileHash</code> prints capitals.</p>
-<div class="highlight"><pre><span></span><code><span class="nb">Get-FileHash</span> <span class="p">.\</span><span class="n">manufacturing-demo</span><span class="p">-</span><span class="n">0</span><span class="p">.</span><span class="n">9</span><span class="p">.</span><span class="n">0-preview</span><span class="p">.</span><span class="n">1</span><span class="p">.</span><span class="n">zip</span> <span class="n">-Algorithm</span> <span class="n">SHA256</span>   <span class="c"># Windows</span>
+<div class="highlight"><pre><span></span><code><span class="nb">Get-FileHash</span> <span class="p">.\</span><span class="n">manufacturing-demo</span><span class="p">-</span><span class="n">0</span><span class="p">.</span><span class="n">9</span><span class="p">.</span><span class="n">0-preview</span><span class="p">.</span><span class="n">1-r2</span><span class="p">.</span><span class="n">zip</span> <span class="n">-Algorithm</span> <span class="n">SHA256</span>   <span class="c"># Windows</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code>sha256sum<span class="w"> </span>manufacturing-demo-0.9.0-preview.1.zip<span class="w">   </span><span class="c1"># Linux and other systems with sha256sum</span>
+<div class="highlight"><pre><span></span><code>sha256sum<span class="w"> </span>manufacturing-demo-0.9.0-preview.1-r2.zip<span class="w">   </span><span class="c1"># Linux and other systems with sha256sum</span>
 </code></pre></div>
 <h2 id="what-you-need">What you need<a class="headerlink" href="#what-you-need" title="Permanent link">&para;</a></h2>
 <p>Docker with Compose v2. No Java, Maven or source code: the demo uses the public
@@ -1339,8 +1339,8 @@ defines 14 entities, 4 views and 5 relationships.</p>
 it is downloaded from Maven Central and checked against a pinned SHA-256.</p>
 <h2 id="run-it">Run it<a class="headerlink" href="#run-it" title="Permanent link">&para;</a></h2>
 <p>Unzip the download. On Linux without <code>unzip</code>: <code>sudo apt-get install -y unzip</code>, or
-<code>python3 -m zipfile -e manufacturing-demo-0.9.0-preview.1.zip .</code></p>
-<p>Then run the start script from its folder:</p>
+<code>python3 -m zipfile -e manufacturing-demo-0.9.0-preview.1-r2.zip .</code></p>
+<p>Then run the start script from its folder, <code>manufacturing-demo-0.9.0-preview.1-r2</code>:</p>
 <div class="highlight"><pre><span></span><code>./start.sh<span class="w">        </span><span class="c1"># Windows: ./start.ps1</span>
 </code></pre></div>
 <p>When it prints <code>Ready</code>, open the console at <code>http://localhost:8090</code>. The demo's README lists the
@@ -1363,6 +1363,8 @@ can change freely. The console port needs a realm edit first: see
 <a href="../guide/troubleshooting/#change-the-console-port">change the console port</a> (known
 limitation <a href="../releases/known-limitations/">41</a>).</p>
 <p>To stop the demo or start over, see <a href="../guide/troubleshooting/#stop-and-reset">stop and reset</a>.</p>
+<p>If <code>start.sh</code> fails or is interrupted, it prints "Start failed. Reset with: docker compose
+down -v, then run ./start.sh again." (<code>start.ps1</code> names itself in the same message.)</p>
 <p>Monitoring: sign in as <code>root</code>.</p>
 <h2 id="try-it-a-cross-source-view">Try it: a cross-source view<a class="headerlink" href="#try-it-a-cross-source-view" title="Permanent link">&para;</a></h2>
 <p>Sign in as <code>scenario-admin</code> (the users and their passwords are in the demo's README), then open
@@ -1450,8 +1452,11 @@ and with <code>END_TO_END</code> alike in the preview (known limitation
 once it is healthy. It reads the same way.
 11. Open <strong>Audit Viewer</strong> and pick <code>patient</code>. It shows one <code>CREATE</code> by <code>scenario-admin</code>. The
 viewer applies the same reveal rule as the Data Browser, so <code>scenario-admin</code> reads <code>ssn</code>
-and <code>auditor</code> sees the mask, but the audit log file, <code>config/audit.log</code>, holds <code>ssn</code> as
-ciphertext. There is no <code>READ</code> entry for the decrypted read in step 7 (known limitation
+and <code>auditor</code> sees the mask, but the audit log file holds <code>ssn</code> as ciphertext. Read it
+with:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>roots-server<span class="w"> </span>cat<span class="w"> </span>/var/roots/registry/audit.log
+</code></pre></div>
+<p>There is no <code>READ</code> entry for the decrypted read in step 7 (known limitation
 <a href="../releases/known-limitations/">18</a>).</p>
 </li>
 </ol>
