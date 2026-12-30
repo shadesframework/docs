@@ -1385,8 +1385,10 @@ case, because <code>Get-FileHash</code> prints capitals.</p>
 </code></pre></div>
 <p>The zip holds one folder, <code>roots-exploration-0.9.0-preview.1</code>, with the compose file, the two
 Keycloak realm files, <code>.env.example</code>, and the two files the compose file mounts
-(<code>source-profiles.json</code> and <code>postgres-init/001-create-roots-home-db.sql</code>). Unzip it and run,
-from that folder:</p>
+(<code>source-profiles.json</code> and <code>postgres-init/001-create-roots-home-db.sql</code>). Unzip it. On Linux
+without <code>unzip</code>: <code>sudo apt-get install -y unzip</code>, or
+<code>python3 -m zipfile -e roots-exploration-0.9.0-preview.1.zip .</code></p>
+<p>Then run, from that folder:</p>
 <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d
 docker<span class="w"> </span>compose<span class="w"> </span>ps
 </code></pre></div>
@@ -1527,7 +1529,7 @@ straight to the platform identity provider.</p>
 <tr>
 <td><code>forge-user</code> (<code>forge@roots.local</code>)</td>
 <td>platform</td>
-<td>application user (<code>app-user</code>), in organisation <code>acme</code></td>
+<td>platform sign-in; sees <code>acme</code> listed but gets <code>404</code> inside it, see <a href="../security/">Security</a></td>
 </tr>
 </tbody>
 </table>

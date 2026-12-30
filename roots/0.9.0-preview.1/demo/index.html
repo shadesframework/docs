@@ -1288,6 +1288,7 @@ case, because <code>Get-FileHash</code> prints capitals.</p>
 <p>Docker with Compose v2. No Java, Maven or source code: the demo uses the public
 <code>ghcr.io/shadesframework/roots-server</code> and <code>ghcr.io/shadesframework/roots-console</code> images and
 stock images for everything else.</p>
+<p>Ports 8090, 8080 and 9091 must be free on this machine.</p>
 <h2 id="what-is-in-it">What is in it<a class="headerlink" href="#what-is-in-it" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1337,7 +1338,9 @@ defines 14 entities, 4 views and 5 relationships.</p>
 <p>The MySQL JDBC driver is not shipped in the demo, because it is GPL-licensed. On first start
 it is downloaded from Maven Central and checked against a pinned SHA-256.</p>
 <h2 id="run-it">Run it<a class="headerlink" href="#run-it" title="Permanent link">&para;</a></h2>
-<p>Unzip the download and run the start script from its folder:</p>
+<p>Unzip the download. On Linux without <code>unzip</code>: <code>sudo apt-get install -y unzip</code>, or
+<code>python3 -m zipfile -e manufacturing-demo-0.9.0-preview.1.zip .</code></p>
+<p>Then run the start script from its folder:</p>
 <div class="highlight"><pre><span></span><code>./start.sh<span class="w">        </span><span class="c1"># Windows: ./start.ps1</span>
 </code></pre></div>
 <p>When it prints <code>Ready</code>, open the console at <code>http://localhost:8090</code>. The demo's README lists the
@@ -1360,6 +1363,7 @@ can change freely. The console port needs a realm edit first: see
 <a href="../guide/troubleshooting/#change-the-console-port">change the console port</a> (known
 limitation <a href="../releases/known-limitations/">41</a>).</p>
 <p>To stop the demo or start over, see <a href="../guide/troubleshooting/#stop-and-reset">stop and reset</a>.</p>
+<p>Monitoring: sign in as <code>root</code>.</p>
 <h2 id="try-it-a-cross-source-view">Try it: a cross-source view<a class="headerlink" href="#try-it-a-cross-source-view" title="Permanent link">&para;</a></h2>
 <p>Sign in as <code>scenario-admin</code> (the users and their passwords are in the demo's README), then open
 <strong>Data Browser</strong> and pick the view <code>MachineOEE</code>. It joins the <code>machine</code> entity (MySQL) to its

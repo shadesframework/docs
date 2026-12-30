@@ -1343,9 +1343,11 @@ role.</p>
 <span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"database"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"jdbc:postgresql://postgres:5432/acme_crm"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"username"</span><span class="p">:</span><span class="w"> </span><span class="s2">"roots"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"password"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;from your secret store&gt;"</span>
+<span class="w">  </span><span class="nt">"password"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;from your secret store&gt;"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"malleable"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
 <span class="p">}</span>
 </code></pre></div>
+<p>Without <code>malleable</code>, roots expects the table to exist and does not create it.</p>
 <p><code>name</code> and <code>type</code> are required. Every other key is passed to the adapter as a property.</p>
 <table>
 <thead>
@@ -1604,6 +1606,8 @@ change to such an entity:</p>
 </tr>
 </tbody>
 </table>
+<p>On a live entity, read the record back by its business key: <code>GET .../records/&lt;customerId&gt;</code>
+for the <code>customer</code> entity above.</p>
 <p><code>If-Match</code> is optional on every write to one record (<code>PUT</code>, <code>PATCH</code> and <code>DELETE</code>). Without it
 the write applies to the current version. With it, a value that is not the record's current
 <code>ETag</code> returns <code>412 PRECONDITION_FAILED</code> and changes nothing.</p>
